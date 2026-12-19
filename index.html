@@ -1,529 +1,351 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ramiro@portfolio:~</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2307080a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23ff6a2b%27/%3E%3C/svg%3E">
+<title>Ramiro Mantero · Páginas y herramientas a medida</title>
+<meta name="description" content="Ingeniero en informática. Hago páginas web, tiendas online y herramientas a medida para negocios. Recorré mis proyectos manejando, o mirá la versión simple.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Archivo:wght@400;600;800&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#07080a;color:#f3f1ec;font:16px/1.4 "Inter","Helvetica Neue",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid #ff6a2b;outline-offset:3px}
+.mono{font:12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+#top{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:clamp(14px,2.4vw,28px);color:#8d8f97;pointer-events:none}
+body::after{content:"";position:fixed;z-index:4;left:0;right:0;bottom:0;height:46vh;background:linear-gradient(transparent,#07080ad9);pointer-events:none}
+#hud{position:fixed;z-index:5;left:clamp(14px,3vw,44px);bottom:clamp(18px,4vh,44px);right:clamp(14px,3vw,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;pointer-events:none}
+#card{transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1),filter .45s;max-width:min(440px,100%)}
+#card.off{opacity:0;transform:translateY(14px);filter:blur(6px)}
+#card .n{color:#ff6a2b}
+#card h2{font:600 clamp(26px,3.4vw,44px)/1.04 inherit;letter-spacing:-.035em;margin:10px 0 8px}
+#card p{margin:0;color:#a9abb3;font-size:clamp(14px,1.4vw,17px);max-width:44ch}
+#open{pointer-events:auto;margin-top:16px;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:99px;background:#f3f1ec;color:#0b0c0f;font-weight:600;font-size:14px;min-height:44px}
+#open kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid #0b0c0f55;border-radius:5px;padding:2px 5px}
+#prog{display:flex;flex-direction:column;gap:8px;align-items:flex-end;color:#8d8f97;flex:0 0 auto}
+#map{position:static;inset:auto;display:block;touch-action:auto;width:192px;height:90px;border:1px solid #ffffff22;border-radius:10px;background:#0b0c10aa;backdrop-filter:blur(6px)}
+#zones button:disabled{opacity:.45;cursor:default}
+body[data-theme=light] #map{border-color:#00000022;background:#ffffffaa}
+#prog i{display:block;width:11px;height:2px;background:#ffffff26;transition:background .3s,width .3s}
+#prog i.seen{background:#ffffff80}#prog i.on{background:#ff6a2b;width:22px}
+#intro{position:fixed;z-index:20;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 70% at 50% 45%,#07080acc,#07080af5);transition:opacity .7s,visibility .7s}
+#intro.off{opacity:0;visibility:hidden}
+#intro div{max-width:640px;text-align:center}
+#intro h1{font:600 clamp(32px,6vw,68px)/1 inherit;letter-spacing:-.04em;margin:18px 0 14px}
+#intro h1 em{font:italic 400 1em "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#ff6a2b;letter-spacing:-.02em}
+#intro p{color:#a9abb3;margin:0 auto 26px;max-width:42ch}
+#go{padding:14px 26px;border-radius:99px;background:#ff6a2b;color:#0b0c0f;font-weight:700;min-height:48px}
+#intro small{display:block;margin-top:18px;color:#6f717a}
+#modal{position:fixed;z-index:30;inset:0;display:grid;place-items:center;padding:20px;background:#07080ae6;backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:.35s}
+#modal.on{opacity:1;visibility:visible}
+#modal img{width:100%;border-radius:14px;display:block;box-shadow:0 50px 120px -30px #000,0 0 0 1px #ffffff1f}
+@media(max-width:640px){#map{width:128px;height:60px}#hud{align-items:flex-end}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-:root{
-  --bg:#0B0E14; --panel:#11151C; --line:#1C212B;
-  --fg:#BFBDB6; --dim:#565B66;
-  --amber:#FFB454; --cyan:#5CCFE6; --green:#87D96C; --purple:#D2A6FF; --red:#F07178;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{
-  background:var(--bg); color:var(--fg);
-  font-family:'JetBrains Mono',ui-monospace,monospace;
-  font-size:14px; line-height:1.6;
-}
-
-/* ---------- window chrome ---------- */
-.wrap{max-width:900px;margin:0 auto;padding:28px 16px;min-height:100%;display:flex;flex-direction:column}
-.term{
-  background:var(--panel); border:1px solid var(--line); border-radius:10px;
-  box-shadow:0 24px 80px rgba(0,0,0,.55); overflow:hidden; flex:1; display:flex;flex-direction:column;
-}
-.bar{
-  display:flex;align-items:center;gap:8px;padding:10px 14px;
-  background:#0E1219;border-bottom:1px solid var(--line);
-}
-.dot{width:12px;height:12px;border-radius:50%}
-.dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
-.bar .title{margin-left:8px;color:var(--dim);font-size:12px}
-.bar .gui-btn{
-  margin-left:auto;background:none;border:1px solid var(--line);color:var(--dim);
-  font-family:inherit;font-size:11px;padding:4px 10px;border-radius:6px;cursor:pointer;
-}
-.bar .gui-btn:hover{color:var(--cyan);border-color:var(--cyan)}
-.bar .gui-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-
-/* ---------- terminal body ---------- */
-.screen{padding:18px 18px 8px;overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.screen::-webkit-scrollbar{width:8px}
-.screen::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
-.out{white-space:pre-wrap;word-break:break-word}
-.out a{color:var(--cyan);text-decoration:none;border-bottom:1px dotted var(--cyan)}
-.out a:hover{border-bottom-style:solid}
-.c-amber{color:var(--amber)} .c-cyan{color:var(--cyan)} .c-green{color:var(--green)}
-.c-purple{color:var(--purple)} .c-red{color:var(--red)} .c-dim{color:var(--dim)}
-.b{font-weight:800}
-.hr{color:var(--line)}
-
-.iline{display:flex;align-items:baseline;padding:4px 18px 16px;gap:0;flex-wrap:wrap}
-.prompt{color:var(--amber);white-space:nowrap;font-weight:600}
-.prompt .path{color:var(--cyan)}
-#cmd{
-  flex:1;min-width:120px;background:none;border:none;outline:none;color:var(--fg);
-  font-family:inherit;font-size:14px;caret-color:var(--amber);
-}
-.hint{padding:0 18px 10px;color:var(--dim);font-size:11px}
-
-/* mobile quick chips */
-.chips{display:none;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
-.chips button{
-  background:#0E1219;border:1px solid var(--line);color:var(--cyan);
-  font-family:inherit;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer;
-}
-.chips button:active{background:var(--line)}
-@media (max-width:640px){ .chips{display:flex} .hint{display:none} body{font-size:13px} }
-
-/* boot cursor */
-.blink{display:inline-block;width:8px;height:15px;background:var(--amber);vertical-align:text-bottom;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.blink{animation:none}}
-
-/* ---------- GUI mode ---------- */
-.gui{display:none;background:var(--bg);min-height:100vh}
-body.gui-on .gui{display:block}
-body.gui-on .wrap{display:none}
-.gui-inner{max-width:880px;margin:0 auto;padding:48px 20px 80px;font-family:'Archivo',system-ui,sans-serif}
-.gui h1{font-size:clamp(30px,6vw,46px);font-weight:800;color:#EDEBE6;letter-spacing:-.02em}
-.gui .sub{color:var(--amber);font-family:'JetBrains Mono',monospace;font-size:14px;margin:6px 0 4px}
-.gui .meta{color:var(--dim);font-size:14px;margin-bottom:8px}
-.gui .links{margin:14px 0 40px;display:flex;gap:14px;flex-wrap:wrap}
-.gui .links a{
-  color:var(--cyan);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:13px;
-  border:1px solid var(--line);padding:7px 14px;border-radius:8px;
-}
-.gui .links a:hover{border-color:var(--cyan)}
-.gui h2{
-  font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:13px;font-weight:600;
-  text-transform:lowercase;letter-spacing:.08em;margin:44px 0 16px;
-}
-.gui h2::before{content:'~/';color:var(--dim)}
-.card{
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;
-  padding:20px 22px;margin-bottom:14px;
-}
-.card .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.card h3{color:#EDEBE6;font-size:17px;font-weight:600}
-.card .when{color:var(--dim);font-family:'JetBrains Mono',monospace;font-size:12px}
-.card p{color:var(--fg);font-size:14.5px;line-height:1.65;margin-top:8px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.tags span{
-  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);
-  background:#0E1219;border:1px solid var(--line);padding:3px 9px;border-radius:999px;
-}
-.back{
-  position:fixed;bottom:22px;right:22px;background:var(--amber);color:#0B0E14;border:none;
-  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;padding:12px 18px;
-  border-radius:10px;cursor:pointer;box-shadow:0 8px 30px rgba(255,180,84,.35);
-}
-.back:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#top{pointer-events:none;align-items:center;gap:12px}#top>*{pointer-events:auto}
+#top a,#top button{color:#c9cbd2}
+#zones{display:flex;gap:4px;padding:4px;border-radius:99px;background:#15161acc;border:1px solid #ffffff1a;backdrop-filter:blur(10px)}
+#zones button{padding:8px 13px;border-radius:99px;min-height:36px;font:inherit;letter-spacing:.1em;color:#a9abb3;white-space:nowrap}
+#zones button[aria-pressed=true]{background:#f3f1ec;color:#0b0c0f}
+#tr{display:flex;gap:14px;align-items:center}
+#lang{display:flex;border:1px solid #ffffff33;border-radius:99px;overflow:hidden}
+#lang button{padding:7px 10px;font:inherit;letter-spacing:.1em;min-height:32px}
+#lang button[aria-pressed=true]{background:#f3f1ec;color:#0b0c0f}
+#top a{text-decoration:none;border-bottom:1px solid #ffffff44;padding-bottom:2px}
+#modal article{width:min(1040px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center;transform:scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:default;user-select:text;-webkit-user-select:text}
+#modal.on article{transform:none}
+#modal article.noimg{grid-template-columns:1fr;max-width:620px}
+#modal h3{font:600 clamp(24px,2.6vw,36px)/1.08 inherit;letter-spacing:-.03em;margin:10px 0 14px}
+#modal p{display:block;margin:14px 0 0;color:#c2c4cb;font-size:16px;line-height:1.55}
+.sw{display:inline-flex;padding:3px;border-radius:99px;background:#ffffff14}
+.sw button{padding:7px 13px;border-radius:99px;font-size:13px;font-weight:600;color:#a9abb3;min-height:34px}
+.sw button[aria-pressed=true]{background:#f3f1ec;color:#0b0c0f}
+#mch{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#mch span{font:12px ui-monospace,Menlo,monospace;border:1px solid #ffffff2b;border-radius:7px;padding:4px 8px;color:#c2c4cb}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.row a,.row button{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:99px;font-weight:600;font-size:14px;min-height:46px;text-decoration:none}
+.pri{background:#ff6a2b;color:#0b0c0f}.sec{border:1px solid #ffffff44;color:#f3f1ec}
+#intro .alt{display:inline-block;margin-left:10px;color:#c9cbd2;border-bottom:1px solid #ffffff55;text-decoration:none;padding-bottom:2px}
+@media(max-width:820px){#modal article{grid-template-columns:1fr;gap:14px}#top{flex-wrap:wrap}#zones{order:3;width:100%;overflow-x:auto;scrollbar-width:none}#zones::-webkit-scrollbar{display:none}#top>span{display:none}#tr{width:100%;justify-content:space-between}}
+#th{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff33;font-size:15px;line-height:1}
+body[data-theme=light]{background:#e9e6e0;color:#15161a}
+body[data-theme=light]::after{background:linear-gradient(transparent,#e9e6e0e6)}
+body[data-theme=light] #top,body[data-theme=light] #prog{color:#5d5f66}
+body[data-theme=light] #top a,body[data-theme=light] #top button{color:#3a3c42}
+body[data-theme=light] #top a{border-bottom-color:#00000044}
+body[data-theme=light] #zones{background:#ffffffcc;border-color:#0000001a}
+body[data-theme=light] #zones button{color:#5d5f66}
+body[data-theme=light] #zones button[aria-pressed=true],body[data-theme=light] #lang button[aria-pressed=true]{background:#15161a;color:#f3f1ec}
+body[data-theme=light] #lang,body[data-theme=light] #th{border-color:#00000033}
+body[data-theme=light] #card p{color:#4a4c53}
+body[data-theme=light] #open{background:#15161a;color:#f3f1ec}
+body[data-theme=light] #open kbd{border-color:#f3f1ec66}
+body[data-theme=light] #prog i{background:#00000026}body[data-theme=light] #prog i.seen{background:#00000080}body[data-theme=light] #prog i.on{background:#d9480f}
+body[data-theme=light] #intro{background:radial-gradient(90% 70% at 50% 45%,#e9e6e0cc,#e9e6e0f5)}
+body[data-theme=light] #intro p,body[data-theme=light] #intro small{color:#4a4c53}
+body[data-theme=light] #intro .alt{color:#3a3c42;border-bottom-color:#00000055}
+body[data-theme=light] #modal{background:#e9e6e0ea}
+body[data-theme=light] #modal p{color:#3a3c42}
+body[data-theme=light] #modal img{box-shadow:0 50px 100px -40px #00000066,0 0 0 1px #0000001a}
+body[data-theme=light] .sw{background:#00000012}body[data-theme=light] .sw button{color:#5d5f66}body[data-theme=light] .sw button[aria-pressed=true]{background:#15161a;color:#f3f1ec}
+body[data-theme=light] #mch span{border-color:#0000002b;color:#3a3c42}
+body[data-theme=light] .sec{border-color:#00000044;color:#15161a}
+body[data-theme=light] #card .n,body[data-theme=light] #mn{color:#d9480f!important}
 </style>
 </head>
 <body>
-
-<div class="wrap">
-  <div class="term" onclick="focusCmd(event)">
-    <div class="bar">
-      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-      <span class="title">ramiro@portfolio: ~</span>
-      <button class="gui-btn" onclick="event.stopPropagation();toggleGui(true)">⤷ GUI mode</button>
-    </div>
-    <div class="screen" id="screen"></div>
-    <div class="iline" id="iline" style="display:none">
-      <span class="prompt">ramiro@portfolio<span class="c-dim">:</span><span class="path">~</span><span class="c-dim">$</span>&nbsp;</span>
-      <input id="cmd" autocomplete="off" spellcheck="false" aria-label="terminal command input">
-    </div>
-    <div class="chips" id="chips" style="display:none">
-      <button data-c="help">help</button>
-      <button data-c="whoami">whoami</button>
-      <button data-c="ls projects">projects</button>
-      <button data-c="ls experience">experience</button>
-      <button data-c="skills">skills</button>
-      <button data-c="contact">contact</button>
-      <button data-c="sudo hire-me">sudo hire-me</button>
-    </div>
-    <div class="hint" id="hint" style="display:none">tip: <span class="c-cyan">Tab</span> autocompletes · <span class="c-cyan">↑↓</span> history · type <span class="c-cyan">help</span> to list commands</div>
-  </div>
+<canvas id="gl" tabindex="0" aria-label="Sala 3D con los proyectos"></canvas>
+<div id="top" class="mono"><span>Ramiro Mantero</span><div id="zones" role="group"></div><div id="tr"><a href="simple.html" id="simple"></a><button id="th" aria-label="Modo claro">☀</button><div id="lang" role="group" aria-label="Idioma"><button id="l-es">ES</button><button id="l-en">EN</button></div></div></div>
+<div id="hud">
+  <div id="card" class="off"><span class="mono n" id="cn"></span><h2 id="ct"></h2><p id="cd"></p><button id="open"><span id="ot"></span> <kbd>Enter</kbd></button></div>
+  <div id="prog" class="mono"><canvas id="map" width="384" height="180" aria-hidden="true"></canvas><span id="pn"></span></div>
 </div>
+<div id="intro"><div>
+  <span class="mono" style="color:#8d8f97" id="ik"></span>
+  <h1 id="ih"></h1>
+  <p id="ip"></p>
+  <button id="go"></button><a class="alt" href="simple.html" id="ialt"></a>
+  <small id="how"></small>
+</div></div>
+<div id="modal" role="dialog" aria-modal="true"><article><img alt=""><div><span class="mono n" id="mn" style="color:#ff6a2b"></span><h3 id="mt"></h3><div class="sw" role="group" id="msw"><button data-m="easy"></button><button data-m="tech"></button></div><p id="md"></p><div id="mch"></div><div class="row"><a class="pri" id="mu" target="_blank" rel="noopener"></a><a class="pri" id="mm"></a><button class="sec" id="mc"></button></div></div></article></div>
 
-<!-- ================= GUI MODE ================= -->
-<div class="gui" id="gui">
-  <div class="gui-inner">
-    <div class="sub">$ whoami</div>
-    <h1>Ramiro Mantero</h1>
-    <div class="meta">Software Engineer — Frontend Web (React / Next.js / TypeScript) · Buenos Aires, AR (UTC-3)</div>
-    <div class="links">
-      <a href="mailto:manteroramiro@gmail.com">email</a>
-      <a href="https://linkedin.com/in/ramiro-mantero-319931186" target="_blank" rel="noopener">linkedin</a>
-      <a href="https://github.com/ramiromantero" target="_blank" rel="noopener">github</a>
-    </div>
-
-    <h2>experience</h2>
-    <div class="card">
-      <div class="top"><h3>Full Stack Developer — Freelance · Plataforma financiera (cliente confidencial) <span style="color:var(--amber)">★</span></h3><span class="when">2025 — present</span></div>
-      <p>Financial web platform in production for a real client. Built the entire frontend with Next.js 15 + TypeScript: internal tooling, live dashboards, real-time visualization (Recharts) and automated PDF reporting on top of multi-broker data pipelines (PostgreSQL + Prisma). Test-driven with 1,800+ Vitest tests, Sentry observability, CI/CD and clean layered architecture.</p>
-      <div class="tags"><span>Next.js 15</span><span>TypeScript</span><span>React</span><span>PostgreSQL</span><span>Prisma</span><span>Recharts</span><span>Vitest</span><span>Sentry</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>Technology Risk Assistant — EY</h3><span class="when">Nov 2025 — present</span></div>
-      <p>Multinational environment, coordinating with regional teams in English. Analytics reports and dashboards for DV360 media campaigns; extraction, validation and integrity analysis of ERP financial data; ITGC audits (SOX, ISO 27001).</p>
-      <div class="tags"><span>SQL</span><span>DV360</span><span>SOX</span><span>ISO 27001</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>Software Developer — Shaka (e-commerce)</h3><span class="when">Mar — Oct 2025</span></div>
-      <p>Python automation of stock and orders on top of TiendaNube's REST API; internal sales-analysis panel.</p>
-      <div class="tags"><span>Python</span><span>REST APIs</span><span>JSON</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>Fullstack Developer Jr — TDI SRL</h3><span class="when">May 2023 — Aug 2024</span></div>
-      <p>Developed and maintained production applications with Java, PHP and SQL; complex queries for validating large databases; technical liaison with business areas.</p>
-      <div class="tags"><span>Java</span><span>PHP</span><span>SQL</span></div>
-    </div>
-
-    <h2>projects</h2>
-    <div class="card">
-      <div class="top"><h3>GitHub Galaxy <span style="color:var(--green);font-size:12px">● live</span></h3><span class="when">2026</span></div>
-      <p>A year of my real GitHub contributions rendered as a navigable 3D galaxy with Three.js — every day is a star, every repo a planet. Custom orbit controls, raycasting and an additive-blend starfield. <a href="https://github-galaxy-lemon.vercel.app" target="_blank" rel="noopener" style="color:var(--cyan)">visit</a> · <a href="https://github.com/ramiromantero/github-galaxy" target="_blank" rel="noopener" style="color:var(--cyan)">repo</a></p>
-      <div class="tags"><span>Three.js</span><span>Next.js 15</span><span>TypeScript</span><span>GitHub API</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>AR Finanzas Live <span style="color:var(--green);font-size:12px">● live</span></h3><span class="when">2026</span></div>
-      <p>Real-time dashboard of the Argentine economy: dólar quotes across 7 markets, FX gap, CPI inflation and country risk from public APIs (DolarAPI + ArgentinaDatos), auto-refreshing with graceful fallbacks. <a href="https://finanzas-argentina-live.vercel.app" target="_blank" rel="noopener" style="color:var(--cyan)">visit</a> · <a href="https://github.com/ramiromantero/finanzas-argentina-live" target="_blank" rel="noopener" style="color:var(--cyan)">repo</a></p>
-      <div class="tags"><span>Next.js 15</span><span>TypeScript</span><span>Recharts</span><span>REST APIs</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>Chat with my CV <span style="color:var(--green);font-size:12px">● live</span></h3><span class="when">2026</span></div>
-      <p>My resume as a chat: ask it anything a recruiter would, and a fully client-side intent-matching engine answers from my real CV — zero API cost, typing effect and suggestion chips included. <a href="https://chatea-con-mi-cv.vercel.app" target="_blank" rel="noopener" style="color:var(--cyan)">visit</a> · <a href="https://github.com/ramiromantero/chatea-con-mi-cv" target="_blank" rel="noopener" style="color:var(--cyan)">repo</a></p>
-      <div class="tags"><span>Next.js 15</span><span>TypeScript</span><span>NLP-lite</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>SOC Command Center <span style="color:var(--green);font-size:12px">● live</span></h3><span class="when">2026</span></div>
-      <p>Cinematic security-operations panel: canvas world threat map with animated attack arcs, live event feed, IAM access matrix and SOX/ISO 27001 control coverage — synthetic data, my EY audit background turned into pixels. <a href="https://soc-command-center-zeta.vercel.app" target="_blank" rel="noopener" style="color:var(--cyan)">visit</a> · <a href="https://github.com/ramiromantero/soc-command-center" target="_blank" rel="noopener" style="color:var(--cyan)">repo</a></p>
-      <div class="tags"><span>Next.js 15</span><span>Canvas</span><span>IAM</span><span>SOX / ISO 27001</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>¿Cuánto gana un dev? <span style="color:var(--green);font-size:12px">● live</span></h3><span class="when">2026</span></div>
-      <p>Scrollytelling data story on Argentine IT salaries (Sysarmy 2026.1 survey): peso vs USD gap, seniority medians and remote-international rates, with charts that animate as you scroll. <a href="https://cuanto-gana-un-dev.vercel.app" target="_blank" rel="noopener" style="color:var(--cyan)">visit</a> · <a href="https://github.com/ramiromantero/cuanto-gana-un-dev" target="_blank" rel="noopener" style="color:var(--cyan)">repo</a></p>
-      <div class="tags"><span>Next.js 15</span><span>Recharts</span><span>Data viz</span><span>Scrollytelling</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>AI Automations — Anthropic API + Claude Code</h3><span class="when">2025 — 2026</span></div>
-      <p>AI-driven software in real workflows: Anthropic API integrations and custom Claude Code skills — screenshot-to-PDF pipelines and automatic Figma wireframe generation from live web apps.</p>
-      <div class="tags"><span>Anthropic API</span><span>Claude Code</span><span>Automation</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>Bazaar — Mobile E-Commerce Platform</h3><span class="when">2026</span></div>
-      <p>Cross-platform university team project: React Native + Expo app, Python + FastAPI microservices, AWS API Gateway with JWT, PostgreSQL + MongoDB, Docker, CI/CD with GitHub Actions and PR-based Git workflow.</p>
-      <div class="tags"><span>React Native</span><span>Expo</span><span>FastAPI</span><span>AWS</span><span>Docker</span></div>
-    </div>
-    <div class="card">
-      <div class="top"><h3>FCI Argentina Dashboard</h3><span class="when">2025</span></div>
-      <p>Investment-funds analytics: Python (Pandas) pipeline over the ArgentinaDatos API with an interactive Dash + Plotly dashboard, live in production. <a href="https://github.com/ramiromantero/FCI-dashboard" target="_blank" rel="noopener" style="color:var(--cyan)">github.com/ramiromantero/FCI-dashboard</a></p>
-      <div class="tags"><span>Python</span><span>Pandas</span><span>Dash</span><span>Plotly</span></div>
-    </div>
-
-    <h2>education</h2>
-    <div class="card">
-      <div class="top"><h3>Computer Engineering — University of Buenos Aires (FIUBA)</h3><span class="when">2019 — 2026</span></div>
-      <p>Thesis defended: scalable web platform for early detection of childhood disorders (React, Node.js, PostgreSQL). Academic exchange at UPV (Basque Country, Spain). Graduating Dec 2026. Cambridge FCE — advanced English in daily use.</p>
-    </div>
-  </div>
-  <button class="back" onclick="toggleGui(false)">← back to terminal</button>
-</div>
-
+<script src="vendor/three.min.js"></script>
+<script src="data.js"></script>
 <script>
-/* ============ content ============ */
-const A='c-amber',C='c-cyan',G='c-green',P='c-purple',D='c-dim',R='c-red';
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const span=(t,c)=>`<span class="${c}">${t}</span>`;
-const link=(t,h)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+{
+const $=s=>document.querySelector(s),touch=matchMedia("(pointer:coarse)").matches;
+let lang="es",mode="easy",theme="dark";const t=o=>typeof o==="string"?o:o[lang];
+const UI={es:{open:"Ver proyecto",simple:"Versión simple",easy:"Explicámelo fácil",tech:"Soy técnico",back:"Seguir manejando",mail:"Escribime un mail",seen:"vistos",kicker:"Portfolio · 2026",
+  h1:"Hago que tu negocio funcione <em>mejor</em> online.",ip:"Soy Ramiro Mantero, ingeniero en informática. Salí a explorar: seguí los caminos de luz y frená frente a cada pantalla para ver qué hice.",go:"Entrar",alt:"Prefiero verlo simple",
+  how:touch?"Arrastrá el dedo hacia donde quieras ir.":"Flechas o WASD para manejar · Enter para abrir un proyecto",conf:"Cliente confidencial",uni:"FIUBA · Universidad de Buenos Aires",lab:"Experimento propio"},
+ en:{open:"View project",simple:"Simple version",easy:"Keep it simple",tech:"I'm technical",back:"Keep driving",mail:"Email me",seen:"seen",kicker:"Portfolio · 2026",
+  h1:"I make your business work <em>better</em> online.",ip:"I'm Ramiro Mantero, a software engineer. Go explore: follow the light paths and pull up in front of each screen to see what I built.",go:"Enter",alt:"I'd rather read it",
+  how:touch?"Drag your finger where you want to go.":"Arrows or WASD to drive · Enter to open a project",conf:"Confidential client",uni:"FIUBA · University of Buenos Aires",lab:"Own experiment"}};
+const ABOUT={id:"sobre",zone:"me",noNum:1,tag:{es:"Sobre mí",en:"About me"},poster:["",{es:"Ingeniero en informática. Tecnología para negocios.",en:"Software engineer. Technology for businesses."}],pc:"#5a2a12",
+ h:{es:"Ramiro Mantero, ingeniero en informática",en:"Ramiro Mantero, software engineer"},
+ e:{es:"Soy Ingeniero en Informática recibido en la UBA. Trabajo como Responsable de Tecnología en Madic Investments y, por mi cuenta, hago páginas, tiendas y herramientas a medida para negocios: me ocupo de todo, desde la idea hasta dejarlo funcionando.",en:"I hold a Computer Engineering degree from the University of Buenos Aires. I work as Head of Technology at Madic Investments and, independently, I build websites, stores and custom tools for businesses: I handle everything, from the idea to having it up and running."},
+ x:{es:"Más de tres años construyendo aplicaciones web en producción. Stack habitual: TypeScript, React/Next.js, Node.js, Python y PostgreSQL con Prisma. Experiencia integrando modelos de IA en producto, y en seguridad y auditoría de sistemas.",en:"Over three years building production web applications. Usual stack: TypeScript, React/Next.js, Node.js, Python and PostgreSQL with Prisma. Experience integrating AI models into products, and in systems security and audit."},
+ ch:["TypeScript","React / Next.js","Node.js","Python","PostgreSQL"]};
+const CONTACT={id:"contacto",zone:"me",noNum:1,mail:1,tag:{es:"Contacto",en:"Contact"},poster:["",{es:"¿Hablamos?",en:"Shall we talk?"}],pc:"#7a2e12",
+ h:{es:"¿Tenés algo en mente?",en:"Got something in mind?"},
+ e:{es:"Contame qué necesitás con tus palabras, como se lo contarías a un amigo. Te respondo con ideas y próximos pasos, sin compromiso.",en:"Tell me what you need in your own words, the way you'd tell a friend. I'll reply with ideas and next steps, no commitment."}};
+const P=[...PF_CASES.filter(c=>!c.lab&&!c.fac).map(c=>Object.assign({zone:"work"},c)),...PF_CASES.filter(c=>c.lab).map(c=>Object.assign({zone:"lab"},c)),...PF_CASES.filter(c=>c.fac).map(c=>Object.assign({zone:"fac"},c)),ABOUT,CONTACT];
+const ZONES=[["work",{es:"Trabajos",en:"Work"}],["lab",{es:"Laboratorio",en:"Lab"}],["fac",{es:"Facultad",en:"University"}],["me",{es:"Sobre mí",en:"About"}]];
+// Mapa abierto: un punto de partida y tres zonas separadas, unidas por caminos de luz. Nada se ve desde lejos: hay que ir a buscarlo.
+const POS={me:[[-7,-10],[7,-10]],work:[[-18,-34],[-6,-34],[6,-34],[18,-34],[-12,-56],[0,-56],[12,-56],[24,-56]],lab:[[-74,-12],[-62,-12],[-50,-12],[-68,-32],[-56,-32]],fac:[[50,-12],[62,-12],[74,-12],[56,-32],[68,-32],[80,-32]]};
+{const n={};P.forEach(p=>{const k=n[p.zone]=(n[p.zone]||0);[p.px,p.pz]=POS[p.zone][k];n[p.zone]=k+1})}
+const ENTRY={me:[0,8],work:[0,-25],lab:[-62,-3],fac:[62,-3]},WX=96,WZ0=-68,WZ1=22;
+const PATHS=[[[0,7],[0,-27]],[[-23,-27],[23,-27]],[[-23,-27],[-23,-48]],[[-23,-48],[29,-48]],[[0,2],[-44,2]],[[-44,2],[-44,-24]],[[-44,-4.5],[-80,-4.5]],[[-44,-24],[-74,-24]],[[0,2],[44,2]],[[44,2],[44,-24]],[[44,-4.5],[80,-4.5]],[[44,-24],[86,-24]]];
+const holder=(x,z,parent)=>{const h=new THREE.Group();h.position.set(x,0,z);parent.add(h);return h};
+const short=p=>t(p.tag).replace(/^(Laboratorio|Lab|Facultad|University) · /,"");
+let renderer;try{if(!window.THREE)throw 0;renderer=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:true,powerPreference:"high-performance"})}catch(e){location.replace("simple.html");throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07080a);scene.fog=new THREE.Fog(0x07080a,22,62);
+const cam=new THREE.PerspectiveCamera(38,1,.1,200);
 
-const FILES={
- 'about.md':
-`${span('# Ramiro Mantero','c-amber b')}
-Frontend-focused software engineer, ${span('3 years','c-green')} building production web apps.
-Specialized in ${span('React, Next.js and TypeScript','c-cyan')}.
+const canvasTex=(w,h,draw)=>{const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t};
+// Materiales "de estudio" dibujados: cada uno trae sus propios reflejos de cajas de luz, así se ven igual en cualquier equipo
+function matcap(base,o){o=Object.assign({soft:.8,strip:.55,rim:.3,bounce:"255,120,50",bounceA:.22,edge:.78,sky:null},o||{});return canvasTex(512,512,x=>{const S=512,c=S/2;
+  x.fillStyle=base;x.fillRect(0,0,S,S);
+  if(o.sky){const g=x.createLinearGradient(0,0,0,S);g.addColorStop(0,o.sky[0]);g.addColorStop(.47,o.sky[1]);g.addColorStop(.5,o.sky[2]);g.addColorStop(.56,o.sky[3]);g.addColorStop(1,o.sky[4]);x.fillStyle=g;x.fillRect(0,0,S,S)}
+  let g=x.createRadialGradient(c,c*.8,S*.05,c,c,c);g.addColorStop(0,"rgba(255,255,255,.14)");g.addColorStop(.55,"rgba(0,0,0,0)");g.addColorStop(1,`rgba(0,0,0,${o.edge})`);x.fillStyle=g;x.fillRect(0,0,S,S);
+  const ell=(cx,cy,rx,ry,col,a,hard)=>{x.save();x.translate(cx,cy);x.scale(1,ry/rx);const q=x.createRadialGradient(0,0,0,0,0,rx);q.addColorStop(0,`rgba(${col},${a})`);q.addColorStop(hard?.82:.3,`rgba(${col},${a*(hard?.9:.6)})`);q.addColorStop(1,`rgba(${col},0)`);x.fillStyle=q;x.beginPath();x.arc(0,0,rx,0,7);x.fill();x.restore()};
+  ell(c,S*.2,S*.34,S*.085,"255,255,255",o.soft,true);ell(c-S*.2,S*.34,S*.1,S*.012,"255,255,255",o.strip,true);ell(c+S*.1,S*.34,S*.16,S*.012,"255,255,255",o.strip,true);
+  ell(c,S*.93,S*.36,S*.12,o.bounce,o.bounceA);ell(S*.1,c,S*.06,S*.3,"170,190,255",o.rim*.8);ell(S*.9,c,S*.06,S*.3,"255,210,170",o.rim*.8);
+  g=x.createRadialGradient(c,c,c*.8,c,c,c);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.9,`rgba(255,255,255,${o.rim*.5})`);g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,S,S)})}
+const MC=(base,o,extra)=>new THREE.MeshMatcapMaterial(Object.assign({matcap:matcap(base,o),side:THREE.DoubleSide},extra||{}));
+const CHROME={sky:["#f4f7fb","#aab3c2","#eef2f7","#1a1c21","#3a3d45"],soft:.9,strip:.7,edge:.6,bounceA:.18};
+const glow=canvasTex(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.35,"rgba(255,255,255,.35)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128)});
+const flat=(w,h,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);return m};
+const add=m=>new THREE.MeshBasicMaterial(Object.assign({map:glow,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending},m));
 
-Currently building & operating a financial platform in
-production for a real client: internal tooling, live dashboards, real-time
-visualization and automated PDF reporting over multi-broker data pipelines.
+// Póster para los proyectos sin captura: tipografía sobre fondo oscuro, sin íconos
+function drawPoster(p){const c=p.canvas||(p.canvas=document.createElement("canvas"));c.width=1100;c.height=688;const x=c.getContext("2d");
+  const Lg=theme==="light";x.fillStyle=Lg?"#f6f4ef":"#0c0d11";x.fillRect(0,0,1100,688);const g=x.createRadialGradient(980,60,10,980,60,820);g.addColorStop(0,p.pc||"#2b3040");g.addColorStop(1,Lg?"rgba(246,244,239,0)":"rgba(12,13,17,0)");x.globalAlpha=Lg?.3:.75;x.fillStyle=g;x.fillRect(0,0,1100,688);x.globalAlpha=1;
+  x.strokeStyle=Lg?"rgba(0,0,0,.05)":"rgba(255,255,255,.04)";x.lineWidth=1;for(let i=55;i<1100;i+=55){x.beginPath();x.moveTo(i,0);x.lineTo(i,688);x.stroke()}for(let i=55;i<688;i+=55){x.beginPath();x.moveTo(0,i);x.lineTo(1100,i);x.stroke()}
+  x.fillStyle=Lg?"#d9480f":"#ff6a2b";x.font="500 26px ui-monospace,Menlo,monospace";x.textBaseline="alphabetic";x.fillText(short(p).toUpperCase().split("").join("\u200a"),72,104);
+  const title=p.poster?t(p.poster[1]):t(p.h);let fs=title.length>34?66:title.length>18?84:112,lines;
+  for(;;){x.font=`700 ${fs}px "Inter","Helvetica Neue",system-ui,sans-serif`;lines=[];let ln="";for(const w of title.split(" ")){const tr=ln?ln+" "+w:w;if(x.measureText(tr).width>950&&ln){lines.push(ln);ln=w}else ln=tr}lines.push(ln);if(lines.length*fs*1.06<360||fs<46)break;fs-=6}
+  x.fillStyle=Lg?"#15161a":"#f3f1ec";lines.forEach((l,i)=>x.fillText(l,70,250+fs*.5+i*fs*1.06));
+  x.fillStyle="#ff6a2b";x.fillRect(72,572,84,4);x.fillStyle="#8d8f97";x.font="500 24px ui-monospace,Menlo,monospace";x.fillText("RAMIRO MANTERO",72,626);
+  const r=p.fac?UI[lang].uni:p.id==="dron"?UI[lang].conf:p.lab?UI[lang].lab:"";if(r){x.textAlign="right";x.fillText(r.toUpperCase(),1028,626);x.textAlign="left"}return c}
+// Pantallas (y su reflejo en el piso). Cada una cuelga de un soporte girado según su ángulo en el anillo
+const stage=new THREE.Group(),loader=new THREE.TextureLoader(),screens=[],glowMs=[],inkMs=[];
+const glass=MC('#0b0c0f',{soft:.3,strip:.5,rim:.2,edge:.3,bounceA:.05});
+P.forEach((p,i)=>{const g=new THREE.Group();let tex;
+  if(p.img){tex=loader.load(p.img)}else{tex=new THREE.CanvasTexture(drawPoster(p));p.ptex=tex}tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
+  const mat=new THREE.MeshBasicMaterial({map:tex,color:0x6b6b6b,side:THREE.DoubleSide});
+  const img=new THREE.Mesh(new THREE.PlaneGeometry(8,5),mat);img.position.set(0,0,.14);
+  const slabM=glass.clone();slabM.transparent=true;mat.transparent=true;g.add(new THREE.Mesh(new THREE.BoxGeometry(8.3,5.3,.24),slabM),img);g.position.set(0,3.15,0);g.rotation.x=-.05;holder(p.px,p.pz,stage).add(g);
+  const hd=holder(p.px,p.pz,scene),halo=new THREE.Mesh(new THREE.PlaneGeometry(16,11),add({color:0x7f9cff,opacity:0}));halo.position.set(0,3.2,-.4);
+  const pool=flat(13,9,add({color:0xffffff,opacity:0}),0,.02,4);hd.add(halo,pool);glowMs.push(halo,pool);
+  const tx=canvasTex(256,96,x=>{x.fillStyle="#fff";x.font="500 54px ui-monospace,Menlo,monospace";x.textBaseline="middle";x.fillText(String(i+1).padStart(2,"0"),6,50)});
+  const num=flat(2.2,.82,new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:.5,depthWrite:false}),-2.6,.013,2.2);hd.add(num,flat(1.2,.035,new THREE.MeshBasicMaterial({color:0xff6a2b}),-3.2,.013,2.8));inkMs.push(num);
+  screens.push({g,mat,slabM,halo,pool,x:p.px,z:p.pz,zone:p.zone,k:0,o:1,seen:false,found:p.zone==="me"})});
+scene.add(stage);
 
-I work test-driven (${span('1,800+ Vitest tests','c-green')}), with CI/CD, observability
-(Sentry) and clean layered architecture — and I ship ${span('AI-driven software','c-purple')}
-with the Anthropic API in production.
+// Piso brillante, línea guía y números
+const noise=(n,lo,hi,blobs)=>{const t=canvasTex(n,n,x=>{const d=x.createImageData(n,n);for(let i=0;i<n*n;i++){const v=lo+Math.random()*(hi-lo);d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}x.putImageData(d,0,0);
+  for(let i=0;i<blobs;i++){const r=20+Math.random()*90,g=x.createRadialGradient(0,0,0,0,0,r),a=Math.random()*.22;g.addColorStop(0,`rgba(${Math.random()<.5?0:255},${Math.random()<.5?0:255},0,0)`);const c=Math.random()<.5?"0,0,0":"255,255,255";g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);x.save();x.translate(Math.random()*n,Math.random()*n);x.scale(1+Math.random()*2,1);x.fillStyle=g;x.fillRect(-r,-r,r*2,r*2);x.restore()}});
+  t.encoding=THREE.LinearEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
+const FW=2*WX+120;const rough=noise(512,70,120,60);rough.repeat.set(FW/17,FW/17);const bump=noise(256,110,140,0);bump.repeat.set(FW/4,FW/4);
+const floorM=new THREE.MeshStandardMaterial({color:0x0b0c10,metalness:.3,roughness:1,roughnessMap:rough,bumpMap:bump,bumpScale:.012,metalness:.3,transparent:true,opacity:.8});scene.add(flat(FW,FW,floorM,0,0,0));
+// Caminos de luz en el piso, carteles con flecha en el punto de partida y nombre de cada zona
+const seg=(a,b,w,m,y)=>{const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz),o=flat(w,l,m,(a[0]+b[0])/2,y,(a[1]+b[1])/2);o.rotation.z=Math.atan2(dx,dz);return o};
+{const lineM=new THREE.MeshBasicMaterial({color:0xff6a2b}),glM=new THREE.MeshBasicMaterial({color:0xff6a2b,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending});
+ PATHS.forEach(([a,b])=>{scene.add(seg(a,b,.045,lineM,.012));const g2=seg(a,b,1.3,glM,.011);scene.add(g2);glowMs.push(g2)})}
+const floorText=(w,x,z)=>{const m=flat(w,w/8,new THREE.MeshBasicMaterial({transparent:true,opacity:.22,depthWrite:false}),x,.014,z);scene.add(m);inkMs.push(m);return m};
+const SIGNS=[[m=>"↑ "+m.work,7,3.9,-3.4],[m=>"← "+m.lab,9,-8.5,3.4],[m=>m.fac+" →",8,8,3.4]].map(([f,w,x,z])=>({f,m:floorText(w,x,z)}));
+const zoneDecals=[["work",0,-20.5],["lab",-52,.2],["fac",52,.2]].map(([id,x,z])=>({id,m:floorText(16,x+8.4,z)}));
+function drawZones(){const names={};ZONES.forEach(([id,n])=>names[id]=t(n).toUpperCase());const put=(m,text,size)=>{if(m.material.map)m.material.map.dispose();m.material.map=canvasTex(1024,128,x=>{x.fillStyle="#fff";x.font=`700 ${size}px "Inter","Helvetica Neue",system-ui,sans-serif`;x.textBaseline="middle";x.fillText(text,0,68)});m.material.needsUpdate=true};
+  zoneDecals.forEach(z=>put(z.m,names[z.id],104));SIGNS.forEach(s=>put(s.m,s.f(names),86))}
+// Columnas de vidrio con una línea de luz: dan escala y sirven de referencia al explorar
+const pillars=[[-4.6,-24],[4.6,-24],[-40,6.5],[-40,-2.5],[40,6.5],[40,-2.5],[-30,-40],[32,-40],[-84,-18],[86,-18],[-20,14],[20,14],[-58,12],[58,12],[0,-64],[-36,-58],[40,-60],[-90,6],[90,6]];
+const pilMs=[];pillars.forEach(([x,z],i)=>{const h=6+(i*37%5),m=glass.clone();m.transparent=true;const c=new THREE.Mesh(new THREE.BoxGeometry(.7,h,.7),m);c.position.set(x,h/2,z);stage.add(c);const lm=new THREE.MeshBasicMaterial({color:0xff6a2b,transparent:true}),l=new THREE.Mesh(new THREE.BoxGeometry(.06,h*.8,.06),lm);l.position.set(x,h/2,z+.37);stage.add(l);pilMs.push({x,z,m,l:lm,o:1})});
+const mirror=stage.clone();mirror.scale.y=-1;scene.add(mirror);
+// Luz ambiente mínima, luz de recorte y polvo en el aire
+const ambL=new THREE.AmbientLight(0x8fa0c8,.25);scene.add(ambL);const keyL=new THREE.DirectionalLight(0xffffff,.5);keyL.position.set(4,10,8);scene.add(keyL);
+const followL=new THREE.PointLight(0xffe1c4,.7,14,2);scene.add(followL);
+const N=1500,dp=new Float32Array(N*3);for(let i=0;i<N;i++){dp[i*3]=(Math.random()*2-1)*(WX+10);dp[i*3+1]=.3+Math.random()*9;dp[i*3+2]=WZ0-8+Math.random()*(WZ1-WZ0+16)}
+const dustG=new THREE.BufferGeometry();dustG.setAttribute("position",new THREE.BufferAttribute(dp,3));
+const dust=new THREE.Points(dustG,new THREE.PointsMaterial({map:glow,size:.11,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending,color:0xbfc8ff}));scene.add(dust);
 
-Advanced Computer Engineering student @ UBA (thesis defended ✓).
-Advanced English (Cambridge FCE), daily use with regional teams at EY.`,
+// Esferas: la tuya (cromo con aro) y otras que podés empujar
+const shMs=[];const shadowM=()=>{const m=new THREE.MeshBasicMaterial({map:glow,color:0x000000,transparent:true,opacity:.75,depthWrite:false});shMs.push(m);return m};
+function ball(r,mat,x,z,mass){const m=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),mat);m.position.set(x,r,z);scene.add(m);const sh=flat(r*3.4,r*3.4,shadowM(),x,.02,z);scene.add(sh);return {m,sh,x,z,vx:0,vz:0,r,mass}}
+// Auto: carrocería extruida de un perfil, pintura metalizada con barniz, vidrio, llantas y luces
+const paint=MC("#c4400c",{soft:.75,strip:.5,rim:.34,edge:.82});
+const glassM=MC("#06070a",{soft:.55,strip:.8,rim:.22,edge:.3,bounceA:.08});
+const trim=MC("#0d0e11",{soft:.12,strip:.1,rim:.12,edge:.5,bounceA:.05}),rubber=MC("#0b0b0c",{soft:.06,strip:0,rim:.08,edge:.6,bounceA:.03}),alloy=MC("#9aa0aa",CHROME);
+function extr(shape,w,bev){const g=new THREE.ExtrudeGeometry(shape,{depth:w,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:6,curveSegments:28});g.translate(0,0,-w/2);g.rotateY(-Math.PI/2);g.computeVertexNormals();return g}
+function makeCar(){const g=new THREE.Group(),body=new THREE.Group();g.add(body);
+  const b=new THREE.Shape();b.moveTo(-2.05,.47);b.lineTo(-1.84,.42);b.absarc(-1.3,.42,.54,Math.PI,0,true);b.lineTo(.76,.42);b.absarc(1.3,.42,.54,Math.PI,0,true);b.lineTo(2.06,.47);
+  b.quadraticCurveTo(2.2,.62,2.1,.8);b.quadraticCurveTo(1.6,1.0,.78,1.06);b.quadraticCurveTo(-.4,1.13,-1.5,1.06);b.quadraticCurveTo(-2.06,1.05,-2.16,.84);b.quadraticCurveTo(-2.2,.6,-2.05,.47);
+  body.add(new THREE.Mesh(extr(b,1.78,.11),paint));
+  const c=new THREE.Shape();c.moveTo(.86,.98);c.quadraticCurveTo(.5,1.5,-.02,1.57);c.lineTo(-.78,1.56);c.quadraticCurveTo(-1.36,1.42,-1.74,1.02);c.lineTo(.86,.98);
+  body.add(new THREE.Mesh(extr(c,1.42,.1),glassM));
+  const box=(w,h,l,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m);o.position.set(x,y,z);return o};
+  body.add(box(1.3,.05,.74,paint,0,1.6,-.4),box(1.94,.12,4.16,trim,0,.4,0),box(1.5,.16,.1,trim,0,.6,2.17),box(1.2,.1,.1,trim,0,.56,-2.18));
+  [-1,1].forEach(sx=>{body.add(box(.16,.1,.22,paint,sx*1.06,1.08,.62));
+    body.add(box(.46,.045,.06,new THREE.MeshBasicMaterial({color:0xfff4e0}),sx*.62,.84,2.2),box(.1,.03,.5,new THREE.MeshBasicMaterial({color:0xfff4e0}),sx*.93,.86,1.98))});
+  body.add(box(1.76,.045,.06,new THREE.MeshBasicMaterial({color:0xff2a1a}),0,.9,-2.24));
+  g.wheels=[[-1,1.3,1],[1,1.3,1],[-1,-1.3,0],[1,-1.3,0]].map(([sx,z,front])=>{const st=new THREE.Group(),sp=new THREE.Group();st.add(sp);st.position.set(sx*.93,.42,z);
+    const tire=new THREE.Mesh(new THREE.TorusGeometry(.29,.135,18,40),rubber);tire.rotation.y=Math.PI/2;tire.scale.z=1.5;sp.add(tire);
+    const rim=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.16,32,1,true),alloy);rim.rotation.z=Math.PI/2;sp.add(rim);
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.2,16),alloy);hub.rotation.z=Math.PI/2;sp.add(hub);
+    for(let k=0;k<5;k++){const sk=box(.05,.25,.07,alloy,sx*.05,0,0),pv=new THREE.Group();sk.position.y=.14;pv.add(sk);pv.rotation.x=k/5*Math.PI*2;sp.add(pv)}
+    const disc=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.03,24),trim);disc.rotation.z=Math.PI/2;st.add(disc);
+    g.add(st);return {st,sp,front}});
+  g.body=body;return g}
+const carA=makeCar(),carB=makeCar(),carMir=new THREE.Group();carMir.scale.y=-1;carMir.add(carB);scene.add(carA,carMir);
+const me={x:ENTRY.me[0],z:ENTRY.me[1],vx:0,vz:0,r:1.35,mass:7,a:Math.PI,steer:0,roll:0,pitch:0};
+const carSh=flat(3.6,6.4,shadowM(),me.x,.021,me.z);scene.add(carSh);
+const beam=flat(5,9,add({color:0xfff0d8,opacity:.16}),0,.026,0),tail=flat(3.4,3.4,add({color:0xff2a1a,opacity:.2}),0,.027,0);scene.add(beam,tail);glowMs.push(beam,tail);
+const under=flat(7,7,add({color:0xff6a2b,opacity:.1}),0,.03,0);scene.add(under);glowMs.push(under);
+const others=[];const mats=[MC('#0c0d10',{soft:.6,strip:.7,rim:.2,edge:.4,bounceA:.1}),MC('#d8d5ce',{soft:.35,strip:.15,rim:.2,edge:.7,bounceA:.12}),MC('#c4400c',{soft:.7,strip:.5,rim:.3}),MC('#9aa0aa',CHROME)];
+{let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let k=0;k<54;k++){const x=(rn()*2-1)*(WX-6),z=WZ0+5+rn()*(WZ1-WZ0-10),r=.26+rn()*.4;if(Math.hypot(x-me.x,z-me.z)<6||P.some(p=>Math.abs(p.px-x)<5.4&&Math.abs(p.pz-z)<2.2)||pillars.some(q=>Math.hypot(q[0]-x,q[1]-z)<1.6))continue;others.push(ball(r,mats[k%4],x,z,r*r*4))}}
+const all=[me,...others];
+// Estela
+const TR=46,tp=new Float32Array(TR*3),tc=new Float32Array(TR*3),trG=new THREE.BufferGeometry();trG.setAttribute("position",new THREE.BufferAttribute(tp,3));trG.setAttribute("color",new THREE.BufferAttribute(tc,3));
+for(let i=0;i<TR;i++){tp[i*3]=me.x;tp[i*3+1]=.04;tp[i*3+2]=me.z;const k=1-i/TR;tc[i*3]=k;tc[i*3+1]=k*.42;tc[i*3+2]=k*.17}
+const trail=new THREE.Line(trG,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(trail);
 
- 'skills.json':
-`{
-  ${span('"frontend"','c-cyan')}:  ["React", "Next.js 15", "TypeScript", "Tailwind CSS", "HTML5/CSS3"],
-  ${span('"testing"','c-cyan')}:   ["Vitest (1,800+ tests)", "TDD"],
-  ${span('"dataviz"','c-cyan')}:   ["Recharts", "Plotly"],
-  ${span('"backend"','c-cyan')}:   ["Node.js", "PostgreSQL", "Prisma ORM", "REST APIs"],
-  ${span('"mobile"','c-cyan')}:    ["React Native", "Expo"],
-  ${span('"ai"','c-cyan')}:        ["Anthropic API", "Claude Code"],
-  ${span('"tooling"','c-cyan')}:   ["Git", "CI/CD (GitHub Actions)", "Sentry", "Agile"]
-}`,
+// Controles
+const keys={};let drag=null,started=false,cur=-1,modal=false;
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(k.startsWith("arrow")||k===" ")e.preventDefault();keys[k]=1;if(k==="enter"&&!(e.target.closest&&e.target.closest("button,a"))){if(!started)start();else if(!modal&&cur>=0)openP()}if(k==="escape")closeP()});
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=0);addEventListener("blur",()=>{for(const k in keys)keys[k]=0});
+const gl=$("#gl");gl.addEventListener("pointerdown",e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};gl.setPointerCapture(e.pointerId)});
+gl.addEventListener("pointermove",e=>{if(drag&&e.pointerId===drag.id){drag.x=e.clientX;drag.y=e.clientY}});
+["pointerup","pointercancel"].forEach(n=>gl.addEventListener(n,()=>drag=null));
+const v3=new THREE.Vector3();
+function input(){let ix=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),iz=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0);
+  if(drag){v3.set(me.x,.8,me.z).project(cam);const dx=drag.x-(v3.x+1)/2*innerWidth,dy=drag.y-(1-v3.y)/2*innerHeight,m=Math.hypot(dx,dy);if(m>24){ix+=dx/m;iz+=dy/m}}
+  const m=Math.hypot(ix,iz);if(m<=.1)return [0,0];ix/=m;iz/=m;const c=Math.cos(yaw),sn=Math.sin(yaw);return [c*ix-sn*iz,sn*ix+c*iz]}
+function start(){started=true;$("#intro").classList.add("off");gl.focus()}
+$("#go").onclick=start;
+function posterSrc(p){return p.img||drawPoster(p).toDataURL("image/jpeg",.86)}
+function drawModal(){const p=P[cur];if(!p)return;const U=UI[lang];$("#modal img").src=posterSrc(p);$("#mn").textContent=t(p.tag);$("#mt").textContent=t(p.h);
+  $("#msw").style.display=p.x?"":"none";[...$("#msw").children].forEach(b=>{b.textContent=U[b.dataset.m];b.setAttribute("aria-pressed",b.dataset.m===mode)});
+  const tech=p.x&&mode==="tech";$("#md").textContent=t(tech?p.x:p.e);$("#mch").innerHTML=tech&&p.ch?p.ch.map(c=>`<span>${c}</span>`).join(""):"";
+  const u=$("#mu");u.style.display=p.url?"":"none";if(p.url){u.href=p.url;u.textContent=t(p.cta)+" ↗"}
+  const m=$("#mm");m.style.display=p.mail||p.id==="sobre"?"":"none";m.href=`mailto:${PF_MAIL}?subject=${encodeURIComponent(lang==="es"?"Hola Ramiro, vi tu portfolio":"Hi Ramiro, I saw your portfolio")}`;m.textContent=U.mail;
+  if(p.mail)$("#mch").innerHTML=`<span>${PF_MAIL}</span><span><a href="https://linkedin.com/in/ramiro-mantero-319931186" target="_blank" rel="noopener" style="color:inherit">LinkedIn ↗</a></span><span><a href="https://github.com/ramiromantero" target="_blank" rel="noopener" style="color:inherit">GitHub ↗</a></span>`;
+  $("#mc").textContent=U.back}
+function openP(){if(cur<0)return;modal=true;drawModal();$("#modal").classList.add("on")}
+function closeP(){modal=false;$("#modal").classList.remove("on");gl.focus()}
+$("#open").onclick=openP;$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"||e.target.id==="mc")closeP();const b=e.target.closest("#msw button");if(b){mode=b.dataset.m;drawModal()}});
+function drawCard(i){$("#cn").textContent=String(i+1).padStart(2,"0")+" — "+t(P[i].tag);$("#ct").textContent=t(P[i].h);$("#cd").textContent=t(P[i].e)}
+const zoneFound=z=>screens.some(s=>s.zone===z&&s.found);
+function drawProg(){$("#pn").textContent=screens.filter(s=>s.seen).length+"/"+P.length+" "+UI[lang].seen;const z=cur>=0?P[cur].zone:null;
+  [...$("#zones").children].forEach(b=>{const ok=zoneFound(b.dataset.z);b.disabled=!ok;b.textContent=ok?b.dataset.n:"?";if(z)b.setAttribute("aria-pressed",b.dataset.z===z)})}
+function setCur(i){if(i===cur)return;cur=i;const c=$("#card");if(i<0){c.classList.add("off")}else{screens[i].seen=true;c.classList.add("off");clearTimeout(setCur.t);setCur.t=setTimeout(()=>{drawCard(i);c.classList.remove("off")},160)}drawProg()}
+function jump(z){const q=ENTRY[z];if(!q||!zoneFound(z))return;Object.assign(me,{x:q[0],z:q[1],vx:0,vz:0,a:Math.PI});for(let i=0;i<TR;i++){tp[i*3]=me.x;tp[i*3+2]=me.z}if(!started)start();gl.focus()}
+$("#zones").addEventListener("click",e=>{const b=e.target.closest("button");if(b)jump(b.dataset.z)});
+function setTheme(th){theme=th;const Lg=th==="light";document.body.dataset.theme=th;scene.background.set(Lg?0xe9e6e0:0x07080a);scene.fog.color.set(Lg?0xe9e6e0:0x07080a);
+  floorM.color.set(Lg?0xcfcac1:0x0b0c10);floorM.opacity=Lg?.84:.8;ambL.intensity=Lg?1.25:.25;ambL.color.set(Lg?0xffffff:0x8fa0c8);keyL.intensity=Lg?.7:.5;followL.intensity=Lg?.25:.7;idleB=Lg?.8:.42;
+  glowMs.forEach(m=>m.visible=!Lg);trail.visible=!Lg;inkMs.forEach(m=>m.material.color.set(Lg?0x15161a:0xffffff));shMs.forEach(m=>m.opacity=Lg?.42:.75);
+  dust.material.blending=Lg?THREE.NormalBlending:THREE.AdditiveBlending;dust.material.color.set(Lg?0x8d877c:0xbfc8ff);dust.material.opacity=Lg?.28:.5;dust.material.needsUpdate=true;
+  P.forEach(p=>{if(p.ptex){drawPoster(p);p.ptex.needsUpdate=true}});$("#th").textContent=Lg?"☾":"☀";$("#th").setAttribute("aria-label",Lg?(lang==="es"?"Modo oscuro":"Dark mode"):(lang==="es"?"Modo claro":"Light mode"));
+  if(modal)drawModal();try{localStorage.setItem("theme",th)}catch(e){}}
+function setLang(l){lang=l;document.documentElement.lang=l;const U=UI[l];$("#l-es").setAttribute("aria-pressed",l==="es");$("#l-en").setAttribute("aria-pressed",l==="en");
+  $("#simple").innerHTML="<span>"+U.simple+"</span>";if(!$("#simple").textContent)$("#simple").textContent=U.simple;$("#ot").textContent=U.open;$("#ik").textContent=U.kicker;$("#ih").innerHTML=U.h1;$("#ip").textContent=U.ip;$("#go").textContent=U.go;$("#ialt").textContent=U.alt;$("#how").textContent=U.how;
+  $("#zones").innerHTML=ZONES.map(([id,n])=>`<button data-z="${id}" data-n="${t(n)}" aria-pressed="false">${t(n)}</button>`).join("");
+  P.forEach(p=>{if(p.ptex){drawPoster(p);p.ptex.needsUpdate=true}});drawZones();if(cur>=0)drawCard(cur);drawProg();if(modal)drawModal();
+  document.title=l==="es"?"Ramiro Mantero · Páginas y herramientas a medida":"Ramiro Mantero · Custom websites and tools";try{localStorage.setItem("lang",l)}catch(e){}}
+$("#l-es").onclick=()=>setLang("es");$("#l-en").onclick=()=>setLang("en");$("#th").onclick=()=>{setTheme(theme==="dark"?"light":"dark");gl.focus()};$("#lang").addEventListener("click",()=>gl.focus());
 
- 'education.md':
-`${span('Computer Engineering','c-amber b')} — University of Buenos Aires (FIUBA) · 2019—2026
-  · Thesis defended ✓ — scalable web platform for early detection of
-    childhood disorders (React, Node.js, PostgreSQL)
-  · Academic exchange @ UPV, Basque Country, Spain 🇪🇸
-  · Graduating Dec 2026
-
-${span('Cambridge English: First (FCE)','c-amber b')} · 2018
-  · Advanced English — daily use in technical meetings at EY`,
-
- 'contact.txt':
-`email     ${link('manteroramiro@gmail.com','mailto:manteroramiro@gmail.com')}
-linkedin  ${link('linkedin.com/in/ramiro-mantero-319931186','https://linkedin.com/in/ramiro-mantero-319931186')}
-github    ${link('github.com/ramiromantero','https://github.com/ramiromantero')}
-location  Buenos Aires, Argentina (UTC-3) — on-site / hybrid / remote`
-};
-
-const EXP={
- 'financial-platform':
-`${span('★ FULL STACK DEVELOPER — Freelance · Plataforma financiera (cliente confidencial)','c-amber b')} ${span('(independent) · 2025—present','c-dim')}
-Financial web platform, ${span('real client in production','c-green')}.
-
-  · Entire frontend with ${span('Next.js 15 + TypeScript','c-cyan')}: internal tools,
-    live dashboards, real-time viz (Recharts), automated PDF reports
-  · Reusable, well-typed UI component library shared across views
-  · ${span('1,800+ automated tests','c-green')} (Vitest) · Sentry · rate limiting ·
-    clean layered architecture
-  · Multi-broker data ingestion pipelines → JSON → PostgreSQL (Prisma)
-
-  ${span('stack:','c-dim')} Next.js 15 · TypeScript · React · Node.js · PostgreSQL · Prisma · Recharts · Vitest · Sentry`,
-
- 'ey':
-`${span('TECHNOLOGY RISK ASSISTANT — EY','c-amber b')} ${span('· Nov 2025—present','c-dim')}
-  · Multinational structure; coordination with regional teams,
-    technical meetings ${span('in English','c-cyan')}
-  · Analytics reports & dashboards for DV360 media campaigns
-  · ERP financial data extraction & integrity analysis; ITGC audits
-    (${span('SOX, ISO 27001','c-purple')})`,
-
- 'shaka':
-`${span('SOFTWARE DEVELOPER — SHAKA','c-amber b')} ${span('(e-commerce) · Mar—Oct 2025','c-dim')}
-  · Python automation of stock & orders over TiendaNube's REST API
-  · Internal sales-analysis panel`,
-
- 'tdi':
-`${span('FULLSTACK DEVELOPER JR — TDI SRL','c-amber b')} ${span('· May 2023—Aug 2024','c-dim')}
-  · Production apps with Java, PHP and SQL
-  · Complex queries validating large databases
-  · Technical liaison with business areas`
-};
-
-const PRJ={
- 'github-galaxy':
-`${span('GITHUB GALAXY','c-purple b')} — my GitHub year as a 3D galaxy ${span('· 2026 ·','c-dim')} ${span('live','c-green')}
-  · A year of real contributions rendered as a navigable 3D galaxy
-    with ${span('Three.js','c-cyan')}: every day is a star, every repo a planet
-  · Custom orbit controls, raycasting, additive-blend starfield
-  · ${link('github-galaxy-lemon.vercel.app','https://github-galaxy-lemon.vercel.app')} · ${link('repo','https://github.com/ramiromantero/github-galaxy')}`,
-
- 'finanzas-live':
-`${span('AR FINANZAS LIVE','c-purple b')} — real-time Argentine economy dashboard ${span('· 2026 ·','c-dim')} ${span('live','c-green')}
-  · Dólar quotes (7 markets), FX gap, CPI inflation & country risk
-    from public APIs (DolarAPI + ArgentinaDatos), auto-refresh 60s
-  · ${span('Next.js 15 · TypeScript · Recharts','c-cyan')} · graceful API fallbacks
-  · ${link('finanzas-argentina-live.vercel.app','https://finanzas-argentina-live.vercel.app')} · ${link('repo','https://github.com/ramiromantero/finanzas-argentina-live')}`,
-
- 'chat-cv':
-`${span('CHAT WITH MY CV','c-purple b')} — my resume, as a chat ${span('· 2026 ·','c-dim')} ${span('live','c-green')}
-  · Ask it anything a recruiter would — a ${span('client-side intent-matching','c-cyan')}
-    engine answers from my real CV, zero API cost
-  · Typing effect, suggestion chips, tech fact sheet
-  · ${link('chatea-con-mi-cv.vercel.app','https://chatea-con-mi-cv.vercel.app')} · ${link('repo','https://github.com/ramiromantero/chatea-con-mi-cv')}`,
-
- 'soc-panel':
-`${span('SOC COMMAND CENTER','c-purple b')} — cinematic security ops panel ${span('· 2026 ·','c-dim')} ${span('live','c-green')}
-  · Canvas world threat map with animated attack arcs, live event
-    feed, ${span('IAM access matrix','c-cyan')} & SOX/ISO 27001 control coverage
-  · Synthetic data — my EY audit background turned into pixels
-  · ${link('soc-command-center-zeta.vercel.app','https://soc-command-center-zeta.vercel.app')} · ${link('repo','https://github.com/ramiromantero/soc-command-center')}`,
-
- 'sueldos-story':
-`${span('¿CUÁNTO GANA UN DEV?','c-purple b')} — scrollytelling data story ${span('· 2026 ·','c-dim')} ${span('live','c-green')}
-  · Argentine IT salaries (Sysarmy 2026.1 survey) told with charts
-    that animate as you scroll — ${span('Next.js 15 + Recharts','c-cyan')}
-  · Peso vs USD gap, seniority medians, remote-international rates
-  · ${link('cuanto-gana-un-dev.vercel.app','https://cuanto-gana-un-dev.vercel.app')} · ${link('repo','https://github.com/ramiromantero/cuanto-gana-un-dev')}`,
-
- 'ai-automations':
-`${span('AI AUTOMATIONS','c-purple b')} — Anthropic API + Claude Code ${span('· 2025—2026','c-dim')}
-  AI-driven software in real workflows:
-  · Anthropic API (Claude) integrations in production
-  · Custom Claude Code skills: screenshot-to-PDF pipelines,
-    automatic Figma wireframe generation from live web apps`,
-
- 'bazaar':
-`${span('BAZAAR','c-purple b')} — Mobile E-Commerce Platform ${span('· 2026 · university team project','c-dim')}
-  · React Native + Expo cross-platform app
-  · Python + FastAPI microservices · AWS API Gateway + JWT
-  · PostgreSQL + MongoDB · Docker · CI/CD (GitHub Actions)`,
-
- 'fci-dashboard':
-`${span('FCI ARGENTINA DASHBOARD','c-purple b')} — Investment Funds Analytics ${span('· 2025','c-dim')}
-  · Python (Pandas) pipeline over the ArgentinaDatos API
-  · Interactive dashboard with Dash + Plotly, ${span('live in production','c-green')}
-  · ${link('github.com/ramiromantero/FCI-dashboard','https://github.com/ramiromantero/FCI-dashboard')}`
-};
-
-/* ============ terminal engine ============ */
-const screen=document.getElementById('screen');
-const cmdInput=document.getElementById('cmd');
-const iline=document.getElementById('iline');
-let history=[],hIdx=-1;
-
-function print(html,cls=''){
-  const d=document.createElement('div');
-  d.className='out '+cls; d.innerHTML=html;
-  screen.appendChild(d); screen.scrollTop=screen.scrollHeight;
-  return d;
-}
-function echoCmd(c){
-  print(`${span('ramiro@portfolio','c-amber b')}${span(':','c-dim')}${span('~','c-cyan')}${span('$','c-dim')} ${esc(c)}`);
-}
-function focusCmd(e){ if(window.getSelection().toString()==='') cmdInput.focus(); }
-
-const HELP=
-`${span('available commands','c-amber b')}
-  ${span('whoami','c-cyan')}            who am I, in one line
-  ${span('cat about.md','c-cyan')}      full profile
-  ${span('ls','c-cyan')}                list everything
-  ${span('ls experience','c-cyan')}     work experience index
-  ${span('ls projects','c-cyan')}       selected projects index
-  ${span('open <name>','c-cyan')}       open an experience or project  ${span('(e.g. open financial-platform)','c-dim')}
-  ${span('skills','c-cyan')}            cat skills.json
-  ${span('education','c-cyan')}         cat education.md
-  ${span('contact','c-cyan')}           cat contact.txt
-  ${span('gui','c-cyan')}               switch to the human-friendly view
-  ${span('clear','c-cyan')}             clear the screen
-  ${span('help','c-cyan')}              this menu
-${span('  …and maybe try sudo something 👀','c-dim')}`;
-
-function run(raw){
-  const c=raw.trim(); if(!c) return;
-  echoCmd(c);
-  history.push(c); hIdx=history.length;
-  const [cmd,...args]=c.toLowerCase().split(/\s+/);
-  const arg=args.join(' ');
-
-  switch(cmd){
-    case 'help': case '?': print(HELP); break;
-    case 'whoami':
-      print(`${span('Ramiro Mantero','c-amber b')} — Software Engineer · Frontend Web (${span('React / Next.js / TypeScript','c-cyan')})\nBuenos Aires, AR (UTC-3) · ${span('open to work','c-green')}`); break;
-    case 'ls':
-      if(arg.startsWith('exp')) print(`${span('experience/','c-cyan b')}\n  ${span('financial-platform','c-amber')}  ${span('★ flagship','c-dim')}\n  ey\n  shaka\n  tdi\n${span('→ open <name>','c-dim')}`);
-      else if(arg.startsWith('proj')) print(`${span('projects/','c-cyan b')}\n  ${span('github-galaxy','c-amber')}   ${span('● live','c-green')}\n  ${span('finanzas-live','c-amber')}   ${span('● live','c-green')}\n  ${span('chat-cv','c-amber')}         ${span('● live','c-green')}\n  ${span('soc-panel','c-amber')}       ${span('● live','c-green')}\n  ${span('sueldos-story','c-amber')}   ${span('● live','c-green')}\n  ai-automations\n  bazaar\n  fci-dashboard\n${span('→ open <name>','c-dim')}`);
-      else print(`${span('about.md','c-green')}  ${span('experience/','c-cyan')}  ${span('projects/','c-cyan')}  ${span('skills.json','c-green')}  ${span('education.md','c-green')}  ${span('contact.txt','c-green')}`);
-      break;
-    case 'cat':{
-      const f=Object.keys(FILES).find(k=>k===arg||k.split('.')[0]===arg);
-      if(f) print(FILES[f]);
-      else if(EXP[arg]||PRJ[arg]) print(EXP[arg]||PRJ[arg]);
-      else print(span(`cat: ${esc(arg||'?')}: no such file — try ls`,'c-red'));
-      break;}
-    case 'open': case 'cd':{
-      if(EXP[arg]) print(EXP[arg]);
-      else if(PRJ[arg]) print(PRJ[arg]);
-      else print(span(`open: '${esc(arg||'?')}' not found — try ls experience / ls projects`,'c-red'));
-      break;}
-    case 'skills': print(FILES['skills.json']); break;
-    case 'education': case 'edu': print(FILES['education.md']); break;
-    case 'contact': print(FILES['contact.txt']); break;
-    case 'financial-platform': print(EXP['financial-platform']); break;
-    case 'clear': screen.innerHTML=''; break;
-    case 'gui': toggleGui(true); break;
-    case 'pwd': print('/home/ramiro/portfolio'); break;
-    case 'date': print(new Date().toString()); break;
-    case 'echo': print(esc(args.join(' '))||' '); break;
-    case 'exit': print(span('nice try — there is no escape from good frontend 😌','c-dim')); break;
-    case 'sudo':
-      if(arg.includes('hire')) hireMe();
-      else print(span('ramiro is not in the sudoers file. This incident will be reported. (just kidding — try sudo hire-me)','c-red'));
-      break;
-    case 'hire-me': case 'hire': hireMe(); break;
-    case 'npm': case 'yarn': case 'pnpm':
-      print(`added ${span('1 developer','c-green')} in 0.42s\n${span('✓','c-green')} ramiro-mantero@3.0.0 — 0 vulnerabilities found`); break;
-    case 'git':
-      print(`On branch ${span('main','c-cyan')}\nYour career is ahead of 'origin/main' by ${span('1,800+ commits','c-green')}.\nnothing to hide, working tree clean ✓`); break;
-    case 'vim': case 'nano': case 'emacs':
-      print(span('editor wars are out of scope for this portfolio 🕊️','c-dim')); break;
-    default:
-      print(`${span(esc(cmd)+': command not found','c-red')} — type ${span('help','c-cyan')}`);
-  }
-}
-
-function hireMe(){
-  print(`${span('[sudo] password for recruiter:','c-dim')} ********
-${span('✓ permission granted','c-green b')}
-Initializing onboarding sequence…
-  ${span('✓','c-green')} strong React/Next.js/TS profile detected
-  ${span('✓','c-green')} 1,800+ tests — this one writes tests without being asked
-  ${span('✓','c-green')} timezone UTC-3 — overlaps with US & EU
-
-${span('next step →','c-amber b')} ${link('manteroramiro@gmail.com','mailto:manteroramiro@gmail.com')} 🚀`);
-}
-
-/* autocomplete */
-const CMDS=['help','whoami','ls','ls experience','ls projects','cat','open','skills','education','contact','clear','gui','sudo hire-me'];
-const ARGS=[...Object.keys(FILES),...Object.keys(EXP),...Object.keys(PRJ)];
-cmdInput?.addEventListener('keydown',e=>{
-  if(e.key==='Enter'){ run(cmdInput.value); cmdInput.value=''; }
-  else if(e.key==='ArrowUp'){ e.preventDefault(); if(hIdx>0){hIdx--; cmdInput.value=history[hIdx];} }
-  else if(e.key==='ArrowDown'){ e.preventDefault(); if(hIdx<history.length-1){hIdx++; cmdInput.value=history[hIdx];} else {hIdx=history.length; cmdInput.value='';} }
-  else if(e.key==='Tab'){
-    e.preventDefault();
-    const v=cmdInput.value; const parts=v.split(/\s+/);
-    if(parts.length<=1){
-      const m=CMDS.filter(x=>x.startsWith(v));
-      if(m.length===1) cmdInput.value=m[0]+' ';
-      else if(m.length>1) print(span(m.join('   '),'c-dim'));
-    }else{
-      const last=parts[parts.length-1];
-      const m=ARGS.filter(x=>x.startsWith(last));
-      if(m.length===1){ parts[parts.length-1]=m[0]; cmdInput.value=parts.join(' '); }
-      else if(m.length>1) print(span(m.join('   '),'c-dim'));
-    }
-  }
-});
-document.getElementById('chips').addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return;
-  run(b.dataset.c); cmdInput.focus();
-});
-
-/* ============ boot sequence ============ */
-const BOOT=[
- [span('ramiro-os v3.0.0','c-amber b')+span('  (build 2026: "shipped & tested")','c-dim'),120],
- [span('▸','c-dim')+' mounting '+span('/experience','c-cyan')+' ……… '+span('ok','c-green'),160],
- [span('▸','c-dim')+' mounting '+span('/projects','c-cyan')+' ………… '+span('ok','c-green'),140],
- [span('▸','c-dim')+' loading '+span('financial-platform','c-amber')+' … '+span('production ✓','c-green'),220],
- [span('▸','c-dim')+' running test suite ……… '+span('1,800+ passed ✓','c-green'),260],
- [span('▸','c-dim')+' locale: es-AR · en-GB '+span('(FCE)','c-dim'),140],
- ['',80],
- [`Welcome to ${span('Ramiro Mantero','c-amber b')}'s portfolio.`,60],
- [`Type ${span('help','c-cyan b')} to get started — or hit ${span('GUI mode','c-cyan')} (top-right) for the classic view.`,60],
- ['',10]
-];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-async function boot(){
-  for(const [line,delay] of BOOT){
-    print(line);
-    if(!reduced) await new Promise(r=>setTimeout(r,delay));
-  }
-  iline.style.display='flex';
-  document.getElementById('hint').style.display='block';
-  document.getElementById('chips').style.display='';
-  cmdInput.focus();
-}
-boot();
-
-/* ============ gui toggle ============ */
-function toggleGui(on){
-  document.body.classList.toggle('gui-on',on);
-  if(!on) setTimeout(()=>cmdInput.focus(),50);
-  window.scrollTo(0,0);
+// Física simple: inercia, choques elásticos y rodadura real
+const axis=new THREE.Vector3();
+function step(dt){
+  const [ix,iz]=started&&!modal?input():[0,0];
+  {let fx=Math.sin(me.a),fz=Math.cos(me.a),d=0;const sp0=Math.hypot(me.vx,me.vz);
+   if(ix||iz){d=Math.atan2(ix,iz)-me.a;d=Math.atan2(Math.sin(d),Math.cos(d));me.a+=Math.sign(d)*Math.min(Math.abs(d),(1.4+Math.min(2.2,sp0*.3))*dt);fx=Math.sin(me.a);fz=Math.cos(me.a);const th=30*Math.max(.15,Math.cos(d));me.vx+=fx*th*dt;me.vz+=fz*th*dt}
+   const vf=me.vx*fx+me.vz*fz,vl=me.vx*fz-me.vz*fx,vl2=vl*Math.exp(-dt*5.5);me.vx=fx*vf+fz*vl2;me.vz=fz*vf-fx*vl2;
+   me.steer+=(Math.max(-.5,Math.min(.5,d))-me.steer)*Math.min(1,dt*9);me.roll+=(Math.max(-.09,Math.min(.09,-vl*.012-me.steer*vf*.006))-me.roll)*Math.min(1,dt*6);
+   const acc=(ix||iz)?Math.max(0,Math.cos(d)):0;me.pitch+=((-acc*.025*(vf<9?1:.3))-me.pitch)*Math.min(1,dt*5);me.vf=vf}
+  for(const b of all){const f=Math.exp(-dt*(b===me?1.1:.9));b.vx*=f;b.vz*=f;const s=Math.hypot(b.vx,b.vz);if(b===me&&s>15){b.vx*=15/s;b.vz*=15/s}
+    b.x+=b.vx*dt;b.z+=b.vz*dt;
+    if(b.x<-WX+b.r){b.x=-WX+b.r;b.vx=Math.abs(b.vx)*.6}if(b.x>WX-b.r){b.x=WX-b.r;b.vx=-Math.abs(b.vx)*.6}if(b.z<WZ0+b.r){b.z=WZ0+b.r;b.vz=Math.abs(b.vz)*.6}if(b.z>WZ1-b.r){b.z=WZ1-b.r;b.vz=-Math.abs(b.vz)*.6}
+    for(const sc of screens){const dx=b.x-sc.x,dz=b.z-sc.z,hw=4.2+b.r,hd=.45+b.r;if(Math.abs(dx)<hw&&Math.abs(dz)<hd){if(hw-Math.abs(dx)<hd-Math.abs(dz)){b.x=sc.x+Math.sign(dx||1)*hw;b.vx*=-.4}else{b.z=sc.z+Math.sign(dz||1)*hd;b.vz*=-.4}}}
+    for(const q of pillars){const dx=b.x-q[0],dz=b.z-q[1],d=Math.hypot(dx,dz)||1e-3,md=.55+b.r;if(d<md){const nx=dx/d,nz=dz/d;b.x=q[0]+nx*md;b.z=q[1]+nz*md;const vn=b.vx*nx+b.vz*nz;if(vn<0){b.vx-=nx*vn*1.5;b.vz-=nz*vn*1.5}}}}
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz)||1e-4,md=a.r+b.r;if(d<md){const nx=dx/d,nz=dz/d,ov=md-d,tm=a.mass+b.mass;
+    a.x-=nx*ov*b.mass/tm;a.z-=nz*ov*b.mass/tm;b.x+=nx*ov*a.mass/tm;b.z+=nz*ov*a.mass/tm;const rel=(a.vx-b.vx)*nx+(a.vz-b.vz)*nz;if(rel>0){const J=1.85*rel/tm;a.vx-=J*b.mass*nx;a.vz-=J*b.mass*nz;b.vx+=J*a.mass*nx;b.vz+=J*a.mass*nz}}}
+  for(const b of others){const s=Math.hypot(b.vx,b.vz);if(s>1e-3){axis.set(b.vz/s,0,-b.vx/s);b.m.rotateOnWorldAxis(axis,s*dt/b.r)}b.m.position.set(b.x,b.r,b.z);b.sh.position.set(b.x,.02,b.z)}
+  for(const c of [carA,carB]){c.position.set(me.x,0,me.z);c.rotation.y=me.a;c.body.rotation.z=me.roll;c.body.rotation.x=me.pitch;c.wheels.forEach(w=>{w.sp.rotation.x+=(me.vf||0)*dt/.42;if(w.front)w.st.rotation.y=me.steer})}
+  {const fx=Math.sin(me.a),fz=Math.cos(me.a);carSh.position.set(me.x,.021,me.z);carSh.rotation.z=me.a;beam.position.set(me.x+fx*6.2,.026,me.z+fz*6.2);beam.rotation.z=me.a;tail.position.set(me.x-fx*2.8,.027,me.z-fz*2.8)}
+  under.position.set(me.x,.03,me.z);followL.position.set(me.x,2.6,me.z+2);
+  for(let i=TR-1;i>0;i--){tp[i*3]=tp[i*3-3];tp[i*3+2]=tp[i*3-1]}tp[0]=me.x-Math.sin(me.a)*2.1;tp[2]=me.z-Math.cos(me.a)*2.1;trG.attributes.position.needsUpdate=true;
+  // pantalla activa
+  let best=-1,bd=1e9;screens.forEach((s,i)=>{const dx=Math.abs(s.x-me.x),dz=me.z-s.z,d=dx+dz*.4;if(dx<5.2&&dz>0&&dz<12.5&&d<bd){bd=d;best=i}
+    if(!s.found&&Math.hypot(s.x-me.x,s.z-me.z)<30){s.found=true;foundDirty=true}
+    const hide=s.z>me.z+.4&&s.z<me.z+22&&Math.abs(me.x-s.x)<11;s.o+=((hide?0:1)-s.o)*Math.min(1,dt*7);s.mat.opacity=s.slabM.opacity=s.o;s.g.visible=s.o>.02});
+  pilMs.forEach(q=>{const hide=q.z>me.z+.4&&q.z<me.z+22&&Math.abs(me.x-q.x)<5;q.o+=((hide?0:1)-q.o)*Math.min(1,dt*7);q.m.opacity=q.l.opacity=q.o});if(started)setCur(best);
+  if(foundDirty){foundDirty=false;drawProg()}
+  screens.forEach((s,i)=>{s.k+=((i===cur?1:0)-s.k)*Math.min(1,dt*5);const c=idleB+s.k*(1-idleB);s.mat.color.setRGB(c,c,c);s.g.scale.setScalar(1+s.k*.045);s.g.position.y=3.15+s.k*.18;s.halo.material.opacity=s.k*.2;s.pool.material.opacity=.05+s.k*.16});
+  const pos=dustG.attributes.position;for(let i=0;i<N;i+=3){pos.array[i*3+1]+=dt*.36;if(pos.array[i*3+1]>9.5)pos.array[i*3+1]=.3}pos.needsUpdate=true}
+// Cámara fija en orientación: sigue al auto por el mapa
+const yaw=0;let cx=me.x,cz=me.z,ch=0,idleB=.42,foundDirty=false,mapT=0;
+function camera(dt){const port=innerHeight>innerWidth,k=Math.min(1,dt*2.6);cx+=(me.x+me.vx*.35-cx)*k;cz+=(me.z+me.vz*.3-cz)*k;
+  const f=port?62:38;if(cam.fov!==f){cam.fov=f;cam.updateProjectionMatrix()}
+  const t=performance.now()*.0003,idle=started?0:1;ch+=((cur>=0?1:0)-ch)*Math.min(1,dt*2);
+  const off=(port?0:-2.6)+Math.sin(t)*.5*idle,back=(port?15:12.5)-ch*1.2,fwd=port?3.6:7;
+  cam.position.set(cx+off,(port?7.4:4.6)-ch*.3,cz+back);cam.lookAt(cx+off,port?1.5:2.5+ch*.25,cz-fwd);
+  mapT+=dt;if(mapT>.12){mapT=0;drawMap()}}
+// Minimapa: sólo muestra lo que ya encontraste
+const mapC=$("#map"),mx=mapC.getContext("2d");
+function drawMap(){const W=mapC.width,H=mapC.height,sx=W/(2*WX),sz=H/(WZ1-WZ0),X=x=>(x+WX)*sx,Z=z=>(z-WZ0)*sz,Lg=theme==="light";mx.clearRect(0,0,W,H);
+  mx.strokeStyle=Lg?"rgba(0,0,0,.28)":"rgba(255,255,255,.22)";mx.lineWidth=2;PATHS.forEach(([a,b])=>{mx.beginPath();mx.moveTo(X(a[0]),Z(a[1]));mx.lineTo(X(b[0]),Z(b[1]));mx.stroke()});
+  screens.forEach((s,i)=>{if(!s.found)return;mx.fillStyle=i===cur?"#ff6a2b":s.seen?(Lg?"#15161a":"#f3f1ec"):(Lg?"rgba(0,0,0,.3)":"rgba(255,255,255,.3)");mx.fillRect(X(s.x)-7,Z(s.z)-3,14,6)});
+  mx.save();mx.translate(X(me.x),Z(me.z));mx.rotate(Math.PI-me.a);mx.fillStyle="#ff6a2b";mx.beginPath();mx.moveTo(0,-9);mx.lineTo(6,7);mx.lineTo(0,3);mx.lineTo(-6,7);mx.closePath();mx.fill();mx.restore()}
+function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener("resize",resize);resize();
+let last=performance.now();
+function frame(t){const dt=Math.min(.04,(t-last)/1000);last=t;step(dt);camera(dt);renderer.render(scene,cam);requestAnimationFrame(frame)}
+{let tv=null;try{tv=localStorage.getItem("theme")}catch(e){}setTheme(tv==="light"?"light":"dark")}
+{let sv=null;try{sv=localStorage.getItem("lang")}catch(e){}setLang(sv==="en"||(!sv&&!/^es/i.test(navigator.language||"es"))?"en":"es")}
+requestAnimationFrame(frame);
+window.__r={me,step,start,P,jump,setLang,setTheme,screens,ENTRY,get cur(){return cur}};
 }
 </script>
 </body>

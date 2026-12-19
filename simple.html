@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramiro Mantero · Páginas web y herramientas a medida</title>
+<meta name="description" content="Hago páginas web, tiendas online y herramientas a medida para negocios. Te lo explico sin palabras raras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#13151b;--mute:#5d6270;--blue:#2b4bff;--sun:#ffd23f;--soft:#eef1ff;--line:#e3e6ef;--ok:#12a66a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,60px)}h2{font-size:clamp(26px,3.6vw,40px)}h3{font-size:20px;line-height:1.2}
+p{margin:0}a{color:inherit}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:clamp(44px,7vw,88px) 0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:44em;margin-top:14px}
+button,.btn{font:inherit;cursor:pointer;border:0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;border-radius:14px;padding:14px 22px;text-decoration:none;min-height:48px;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 0 #1a2fb3}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #1a2fb3}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #1a2fb3}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.btn.alt:hover{box-shadow:0 0 0 2px var(--ink) inset,0 4px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-mode="easy">
+
+<style>
+header{position:sticky;top:0;z-index:30;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:14px;height:64px}
+.logo{font-family:Sora,sans-serif;font-weight:800;text-decoration:none;font-size:18px;margin-right:auto;white-space:nowrap}
+.logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blue);margin-right:8px}
+nav{display:flex;gap:18px}nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}nav a:hover{color:var(--ink)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{background:#fff;padding:6px 11px;font-weight:700;font-size:13px;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.play{font-weight:700;font-size:14px;text-decoration:none;background:var(--sun);border-radius:99px;padding:7px 12px;white-space:nowrap}
+@media(max-width:760px){nav{display:none}}
+@media(max-width:430px){.logo{font-size:15px}.play{font-size:12px;padding:6px 9px}}
+</style>
+<header><div class="w">
+  <a class="logo" href="#top"><i></i>Ramiro Mantero</a>
+  <nav><a href="#trabajos" data-en="Work">Trabajos</a><a href="#proceso" data-en="How I work">Cómo trabajo</a><a href="#dudas" data-en="Glossary">Diccionario</a><a href="#contacto" data-en="Contact">Contacto</a></nav>
+  <a class="play" href="./" data-en="🚗 Play mode">🚗 Modo juego</a>
+  <div class="lang" role="group" aria-label="Idioma"><button id="l-es" aria-pressed="true">ES</button><button id="l-en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<style>
+#top{background:var(--soft);padding-top:clamp(36px,6vw,72px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hl{background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:15px;color:var(--mute);font-weight:500}
+.facts span::before{content:"✓ ";color:var(--ok);font-weight:800}
+.game{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:22px;box-shadow:0 8px 0 var(--ink)}
+.game .k{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;min-height:52px;transition:border-color .15s,transform .15s,background .15s;color:var(--ink)}
+.opt:hover{border-color:var(--blue);transform:translateX(4px)}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+.opt b{font-size:22px;width:1.4em;text-align:center}
+.ans{margin-top:14px;border-top:2px dashed var(--line);padding-top:14px;animation:rise .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.ans dl{margin:0;display:grid;gap:10px}.ans dt{font-size:13px;font-weight:700;color:var(--mute)}.ans dd{margin:2px 0 0}
+.ans .btn{margin-top:14px;width:100%;justify-content:center}
+</style>
+<section id="top"><div class="w hero">
+  <div>
+    <h1 data-en="Websites and custom tools &lt;span class='hl'&gt;for your business&lt;/span&gt;.">Páginas web y herramientas a medida <span class="hl">para tu negocio</span>.</h1>
+    <p class="lead" data-en="I'm Ramiro, a software engineer from Buenos Aires. I build online stores, websites and systems that take work off your plate, and I explain everything in plain words.">Soy Ramiro, ingeniero en informática de Buenos Aires. Armo tiendas online, sitios y sistemas que te sacan trabajo de encima, y te lo explico todo sin palabras raras.</p>
+    <div class="cta"><a class="btn" href="#contacto" data-en="Tell me what you need">Contame qué necesitás</a><a class="btn alt" href="#trabajos" data-en="See my work">Ver trabajos</a></div>
+    <div class="facts"><span data-en="Projects in daily use by real clients">Proyectos en uso por clientes reales</span><span data-en="I work in Spanish and English">Trabajo en español e inglés</span><span data-en="You talk directly to the person who builds it">Hablás directo con quien lo construye</span></div>
+  </div>
+  <div class="game" id="game">
+    <p class="k" data-en="1-minute game">Juego de 1 minuto</p>
+    <h3 data-en="What would you like to solve?">¿Qué te gustaría resolver?</h3>
+    <div class="opts" id="opts"></div>
+    <div id="ans"></div>
+  </div>
+</div></section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.sw{display:flex;background:var(--soft);border-radius:99px;padding:4px}
+.sw button{background:transparent;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;min-height:40px;color:var(--mute)}
+.sw button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.case{border:2px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+.case:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.pic{aspect-ratio:16/10;background:var(--soft);display:grid;place-items:center;overflow:hidden;border-bottom:2px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pic svg{width:72%;height:auto}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:12px;font-weight:700;color:var(--blue)}
+.body p{font-size:15.5px;color:#30343f}
+.tech{display:none}[data-mode=tech] .tech{display:block}[data-mode=tech] .easy{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chips span{font:600 12px ui-monospace,Menlo,monospace;background:var(--soft);border-radius:8px;padding:3px 8px}
+.more{margin-top:auto;padding-top:8px;font-weight:700;font-size:15px;text-decoration:none;color:var(--blue)}
+.more:hover{text-decoration:underline}
+.also{margin-top:26px;color:var(--mute);font-size:15.5px}
+</style>
+<section id="trabajos"><div class="w">
+  <div class="head">
+    <div><h2 data-en="Things I've built">Cosas que hice</h2><p class="lead" data-en="Each one tells you the problem, what I built and how it ended. Pick how you want it explained.">Cada una cuenta el problema, lo que armé y cómo quedó. Elegí cómo querés que te lo explique.</p></div>
+    <div class="sw" role="group" aria-label="Modo de explicación"><button id="m-easy" aria-pressed="true" data-en="Keep it simple">Explicámelo fácil</button><button id="m-tech" aria-pressed="false" data-en="I'm technical">Soy técnico</button></div>
+  </div>
+  <div class="cases" id="cases"></div>
+  <p class="also" data-en="Also: an interactive party invitation with RSVP, a phone app to log expenses and animated year-in-review pages for group chats.">También hice: una invitación interactiva con confirmación de asistencia, una app para anotar gastos desde el celu y resúmenes animados del año para grupos de chat.</p>
+</div></section>
+
+<style>
+#demo{background:var(--ink);color:#fff}
+#demo .lead{color:#b9bfd0}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:28px}
+@media(max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}}
+.shop,.phone{background:#fff;color:var(--ink);border-radius:22px;padding:18px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}.item div{flex:1}.item small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:40px;height:40px;border-radius:12px;background:var(--soft);font-weight:800;font-size:18px;color:var(--ink)}
+.qty button:hover{background:var(--sun)}.qty b{width:1.4em;text-align:center}
+.phone{background:#e9e2d8;display:flex;flex-direction:column;gap:10px}
+.phone .bar{font-weight:700;font-size:14px;color:#3b4a54}
+.wa{align-self:flex-end;background:#d9fdd3;border-radius:14px 14px 4px 14px;padding:10px 12px;white-space:pre-line;font-size:15px;max-width:100%;box-shadow:0 1px 0 #0002;transition:transform .2s}
+.wa.pop{transform:scale(1.03)}
+.note{font-size:13px;color:#8d93a5;margin-top:12px}
+</style>
+<section id="demo"><div class="w">
+  <h2 data-en="Try one: from price list to WhatsApp order">Probá uno: de lista de precios a pedido por WhatsApp</h2>
+  <p class="lead" data-en="I built this for wholesalers who sell over chat. The customer picks products and the order arrives already written and added up. Tap the buttons.">Lo armé para mayoristas que venden por chat. El cliente elige productos y el pedido llega ya escrito y sumado. Tocá los botones.</p>
+  <div class="demo">
+    <div class="shop" id="shop"></div>
+    <div class="phone"><span class="bar" data-en="What the seller receives">Lo que le llega al vendedor</span><div class="wa" id="wa"></div></div>
+  </div>
+  <p class="note" data-en="Demo with sample products and prices.">Demo con productos y precios de ejemplo.</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{background:var(--soft);border-radius:20px;padding:22px;counter-increment:s}
+.step::before{content:counter(s);font:800 34px Sora,sans-serif;color:var(--blue);display:block;margin-bottom:6px}
+.step p{color:#30343f;font-size:15.5px;margin-top:6px}
+</style>
+<section id="proceso"><div class="w">
+  <h2 data-en="How we'd work together">Cómo sería trabajar juntos</h2>
+  <div class="steps">
+    <div class="step"><h3 data-en="We talk">Charlamos</h3><p data-en="You tell me the problem in your own words. No need to know what you need technically; that part is on me.">Me contás el problema con tus palabras. No hace falta que sepas qué necesitás técnicamente; eso lo resuelvo yo.</p></div>
+    <div class="step"><h3 data-en="You see a draft">Ves un boceto</h3><p data-en="Before building, I show you how it would look and work, so we adjust early.">Antes de construir te muestro cómo se vería y cómo funcionaría, así ajustamos temprano.</p></div>
+    <div class="step"><h3 data-en="I build, you watch">Lo construyo y lo vas viendo</h3><p data-en="You get a link to follow progress and try it as it grows. No surprises at the end.">Tenés un link para seguir el avance y probarlo mientras crece. Sin sorpresas al final.</p></div>
+    <div class="step"><h3 data-en="Launch and handover">Sale y te enseño a usarlo</h3><p data-en="I publish it, show you how to use it and stay around for whatever comes up.">Lo publico, te muestro cómo usarlo y quedo disponible para lo que surja.</p></div>
+  </div>
+</div></section>
+
+<style>
+#dudas{background:var(--soft)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px;margin-top:28px}
+.fl{perspective:900px;background:none;padding:0;text-align:left;color:var(--ink)}
+.fl>span{display:block;position:relative;min-height:150px;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.fl[aria-pressed=true]>span{transform:rotateY(180deg)}
+.fl i,.fl em{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:center;font-style:normal;border:2px solid var(--ink)}
+.fl i{background:#fff;font:700 20px Sora,sans-serif}.fl i small{font:600 12px Inter,sans-serif;color:var(--mute);margin-top:8px}
+.fl em{background:var(--sun);transform:rotateY(180deg);font-size:14.5px;font-weight:500;line-height:1.4}
+.fl>span{min-height:170px}
+</style>
+<section id="dudas"><div class="w">
+  <h2 data-en="Jargon, translated">Diccionario para no programadores</h2>
+  <p class="lead" data-en="Words you'll hear in any web project. Tap a card to flip it.">Palabras que vas a escuchar en cualquier proyecto web. Tocá una tarjeta para darla vuelta.</p>
+  <div class="flips" id="flips"></div>
+</div></section>
+
+<style>
+.lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
+.lab a{border:2px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:block;transition:border-color .2s,transform .2s}
+.lab a:hover{border-color:var(--ink);transform:translateY(-3px)}
+.lab img,.lab .ph{aspect-ratio:16/9;width:100%;object-fit:cover;object-position:top;display:block;background:var(--ink)}
+.lab .ph{display:grid;place-items:center;color:#fff;font:800 22px Sora,sans-serif}
+.lab div{padding:12px 14px}.lab b{display:block}.lab small{color:var(--mute)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;margin-top:28px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+.cv{display:grid;gap:12px}.cv div{border-left:3px solid var(--blue);padding-left:14px}.cv small{color:var(--mute);display:block}
+</style>
+<section id="lab"><div class="w">
+  <h2 data-en="Lab">Laboratorio</h2>
+  <p class="lead" data-en="Experiments I build to try ideas. They're all live; open them.">Experimentos que armo para probar ideas. Están todos online; abrilos.</p>
+  <div class="lab" id="labs"></div>
+</div></section>
+<section id="fac"><div class="w">
+  <h2 data-en="University projects">Proyectos de la facultad</h2>
+  <p class="lead" data-en="Computer Engineering at UBA. No public links, but this is what we built.">Ingeniería en Informática en la UBA. No tienen link público, pero esto es lo que hicimos.</p>
+  <div class="lab" id="facs"></div>
+</div></section>
+
+<section id="sobre" style="padding-top:0"><div class="w">
+  <h2 data-en="About me">Sobre mí</h2>
+  <div class="about">
+    <div>
+      <p data-en="I'm a software engineer (University of Buenos Aires) and I've been building software that people use every day for over three years. I like understanding the business before writing a single line: what hurts, what takes time, what would be worth having.">Soy ingeniero en informática (UBA) y hace más de tres años que construyo software que la gente usa todos los días. Me gusta entender el negocio antes de escribir una línea: qué duele, qué lleva tiempo, qué valdría la pena tener.</p>
+      <p style="margin-top:12px" data-en="I work on my own, so you talk to the person who actually builds it. And if you are technical, there's a version of this site for you.">Trabajo por mi cuenta, así que hablás con quien de verdad lo construye. Y si sos del palo técnico, hay una versión de este sitio para vos.</p>
+      <p style="margin-top:16px"><a class="more" href="terminal.html" data-en="Open terminal mode &gt;_">Abrir el modo terminal &gt;_</a></p>
+    </div>
+    <div class="cv">
+      <div><b data-en="Head of Technology · Madic Investments">Responsable de Tecnología · Madic Investments</b><small data-en="2026 to today">2026 a hoy</small></div>
+      <div><b data-en="Freelance developer">Desarrollador freelance</b><small data-en="2025 to today">2025 a hoy</small></div>
+      <div><b>Technology Risk · EY</b><small>2025 a 2026</small></div>
+      <div><b data-en="Developer · Shaka and TDI">Desarrollador · Shaka y TDI</b><small>2023 a 2025</small></div>
+      <div><b data-en="Computer Engineer · University of Buenos Aires">Ingeniero en Informática · UBA</b><small data-en="Graduated 2026">Recibido en 2026</small></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#contacto{background:var(--blue);color:#fff;text-align:center}
+#contacto .lead{color:#dfe4ff;margin-inline:auto}
+#contacto .btn{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #0a1a80;font-size:18px;padding:16px 26px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:22px;font-weight:600}
+.mail{margin-top:14px;font-size:15px;color:#dfe4ff;user-select:all}
+footer{padding:22px 0;font-size:14px;color:var(--mute);text-align:center}
+</style>
+<section id="contacto"><div class="w">
+  <h2 data-en="Tell me what you need">Contame qué necesitás</h2>
+  <p class="lead" data-en="Write it the way you'd tell a friend. I'll reply with ideas and next steps, with no commitment.">Escribilo como se lo contarías a un amigo. Te respondo con ideas y próximos pasos, sin compromiso.</p>
+  <div class="cta" style="justify-content:center"><a class="btn" id="mailbtn" href="mailto:manteroramiro@gmail.com" data-en="Send me an email">Escribime un mail</a></div>
+  <p class="mail">manteroramiro@gmail.com</p>
+  <div class="links"><a href="https://linkedin.com/in/ramiro-mantero-319931186" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ramiromantero" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
+<footer><div class="w">© 2026 Ramiro Mantero · Buenos Aires · <a href="terminal.html" data-en="terminal mode">modo terminal</a></div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const MAIL=PF_MAIL;
+let lang="es",pick=-1;
+const t=o=>o[lang];
+
+// ---- Juego: ¿qué te gustaría resolver? ----
+const NEEDS=[
+ {i:"🛒",q:{es:"Quiero vender por internet",en:"I want to sell online"},
+  a:{es:"Una tienda online con tu marca, lista para cobrar y despachar, que podés manejar vos sin depender de nadie.",en:"An online store with your brand, ready to take payments and ship, that you can run yourself."},
+  ex:{es:"La tienda de palas de pádel",en:"The padel racket store"},c:"tienda",
+  f:{es:"Contame qué vendés y cuántos productos tenés.",en:"Tell me what you sell and how many products you have."}},
+ {i:"✨",q:{es:"Quiero que mi negocio se vea profesional",en:"I want my business to look professional"},
+  a:{es:"Un sitio claro y lindo, que cargue rápido, se vea bien en el celu y aparezca cuando te buscan.",en:"A clear, good-looking site that loads fast, works on phones and shows up when people search for you."},
+  ex:{es:"El sitio del estudio de arquitectura",en:"The architecture studio website"},c:"corner",
+  f:{es:"Contame a qué te dedicás y pasame algún sitio que te guste.",en:"Tell me what you do and share a site you like."}},
+ {i:"📊",q:{es:"Tengo todo en Excel y es un caos",en:"Everything lives in spreadsheets and it's chaos"},
+  a:{es:"Un sistema a medida donde tu equipo ve todo junto y actualizado, con gráficos y reportes que se arman solos.",en:"A custom system where your team sees everything in one place, with charts and reports that build themselves."},
+  ex:{es:"La plataforma para una fundación",en:"The platform for a foundation"},c:"padi",
+  f:{es:"Contame qué planillas usás hoy y qué te gustaría ver de un vistazo.",en:"Tell me which spreadsheets you use and what you'd like to see at a glance."}},
+ {i:"⏱️",q:{es:"Pierdo horas en tareas repetitivas",en:"I lose hours on repetitive tasks"},
+  a:{es:"Una automatización: lo que hoy hacés a mano, copiando y pegando, pasa a hacerse solo.",en:"An automation: what you do by hand today, copying and pasting, starts happening on its own."},
+  ex:{es:"El stock automático de la marca de ropa",en:"The clothing brand's automatic stock"},c:"stock",
+  f:{es:"Contame qué tarea repetís todas las semanas.",en:"Tell me which task you repeat every week."}},
+ {i:"💡",q:{es:"Tengo una idea y no sé por dónde empezar",en:"I have an idea and don't know where to start"},
+  a:{es:"Un prototipo que se puede tocar, para probar la idea con gente real antes de invertir de más.",en:"A prototype you can actually use, to test the idea with real people before over-investing."},
+  ex:{es:"El juego con QR para reuniones",en:"The QR party game"},c:"juego",
+  f:{es:"Contame la idea en tres líneas, aunque esté verde.",en:"Tell me the idea in three lines, even if it's rough."}}];
+function drawGame(){
+  $("#opts").innerHTML=NEEDS.map((n,k)=>`<button class="opt" data-k="${k}" aria-pressed="${k===pick}"><b>${n.i}</b>${t(n.q)}</button>`).join("");
+  const n=NEEDS[pick];
+  $("#ans").innerHTML=n?`<div class="ans"><dl>
+    <div><dt>${lang==="es"?"Lo que te armaría":"What I'd build"}</dt><dd>${t(n.a)}</dd></div>
+    <div><dt>${lang==="es"?"Algo parecido que ya hice":"Something similar I've done"}</dt><dd><a class="more" href="#c-${n.c}">${t(n.ex)} →</a></dd></div>
+    <div><dt>${lang==="es"?"Primer paso":"First step"}</dt><dd>${t(n.f)}</dd></div></dl>
+    <a class="btn" href="${mailto(n)}">${lang==="es"?"Escribirme con esto ya armado":"Email me with this pre-filled"}</a></div>`:"";
+}
+const mailto=n=>`mailto:${MAIL}?subject=${encodeURIComponent((lang==="es"?"Hola Ramiro: ":"Hi Ramiro: ")+t(n.q).toLowerCase())}&body=${encodeURIComponent((lang==="es"?"Hola Ramiro,\n\n"+t(n.q)+".\n\nTe cuento un poco más:\n":"Hi Ramiro,\n\n"+t(n.q)+".\n\nA bit more context:\n"))}`;
+$("#opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;pick=+b.dataset.k;drawGame()});
+
+// ---- Casos ----
+const ILL={
+ plataforma:'<svg viewBox="0 0 200 120" fill="none"><rect x="4" y="4" width="192" height="112" rx="10" fill="#fff" stroke="#13151b" stroke-width="3"/><rect x="18" y="20" width="50" height="26" rx="5" fill="#eef1ff"/><rect x="76" y="20" width="50" height="26" rx="5" fill="#eef1ff"/><rect x="134" y="20" width="48" height="26" rx="5" fill="#ffd23f"/><path d="M18 100V70M38 100V62M58 100V78M78 100V56M98 100V66" stroke="#2b4bff" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="80" r="22" stroke="#eef1ff" stroke-width="10"/><path d="M150 58a22 22 0 0 1 21 28" stroke="#2b4bff" stroke-width="10" stroke-linecap="round"/></svg>',
+ tienda:'<svg viewBox="0 0 200 120" fill="none"><rect x="4" y="4" width="192" height="112" rx="10" fill="#fff" stroke="#13151b" stroke-width="3"/><rect x="4" y="4" width="192" height="20" rx="10" fill="#13151b"/><g stroke="#13151b" stroke-width="3"><rect x="18" y="36" width="48" height="66" rx="6" fill="#eef1ff"/><rect x="76" y="36" width="48" height="66" rx="6" fill="#eef1ff"/><rect x="134" y="36" width="48" height="66" rx="6" fill="#eef1ff"/></g><g fill="#ff4d2e"><ellipse cx="42" cy="58" rx="11" ry="14"/><ellipse cx="100" cy="58" rx="11" ry="14"/><ellipse cx="158" cy="58" rx="11" ry="14"/></g><g stroke="#13151b" stroke-width="4" stroke-linecap="round"><path d="M42 72v14M100 72v14M158 72v14"/></g></svg>',
+ dron:'<svg viewBox="0 0 200 120" fill="none"><rect x="4" y="4" width="192" height="112" rx="10" fill="#13151b"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M70 50l60 0M62 42l16 16M138 42l-16 16M62 78l16-16M138 78l-16-16"/></g><rect x="82" y="48" width="36" height="24" rx="8" fill="#ffd23f"/><g fill="#2b4bff"><ellipse cx="58" cy="38" rx="18" ry="5"/><ellipse cx="142" cy="38" rx="18" ry="5"/><ellipse cx="58" cy="82" rx="18" ry="5"/><ellipse cx="142" cy="82" rx="18" ry="5"/></g><path d="M30 104h140" stroke="#5d6270" stroke-width="3" stroke-dasharray="6 6"/></svg>',
+ stock:'<svg viewBox="0 0 200 120" fill="none"><rect x="4" y="4" width="192" height="112" rx="10" fill="#fff" stroke="#13151b" stroke-width="3"/><g fill="#eef1ff"><rect x="18" y="20" width="164" height="18" rx="5"/><rect x="18" y="46" width="164" height="18" rx="5"/><rect x="18" y="72" width="164" height="18" rx="5"/></g><g fill="#12a66a"><circle cx="168" cy="29" r="5"/><circle cx="168" cy="55" r="5"/></g><circle cx="168" cy="81" r="5" fill="#ff4d2e"/><g stroke="#2b4bff" stroke-width="5" stroke-linecap="round"><path d="M28 29h60M28 55h80M28 81h44"/></g></svg>',
+ padi:'<svg viewBox="0 0 200 120" fill="none"><rect x="4" y="4" width="192" height="112" rx="10" fill="#fff" stroke="#13151b" stroke-width="3"/><g stroke="#12a66a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 32l8 8 14-16M22 62l8 8 14-16"/></g><rect x="22" y="84" width="20" height="20" rx="5" stroke="#13151b" stroke-width="3"/><g stroke="#2b4bff" stroke-width="6" stroke-linecap="round"><path d="M58 34h110M58 64h84M58 94h100"/></g></svg>'};
+const CASES=PF_CASES.filter(c=>!c.lab&&!c.fac);
+function drawCases(){
+  $("#cases").innerHTML=CASES.map(c=>`<article class="case" id="c-${c.id}">
+   <div class="pic">${c.img?`<img src="${c.img}" alt="">`:ILL[c.ill]}</div>
+   <div class="body"><span class="tag">${t(c.tag)}${c.note?" · "+t(c.note):""}</span><h3>${t(c.h)}</h3>
+    <p class="easy">${t(c.e)}</p><div class="tech"><p>${t(c.x)}</p><div class="chips">${c.ch.map(x=>`<span>${x}</span>`).join("")}</div></div>
+    ${c.url?`<a class="more" href="${c.url}" target="_blank" rel="noopener">${t(c.cta)} →</a>`:""}</div></article>`).join("");
+}
+
+// ---- Demo: catálogo → WhatsApp ----
+const PROD=[{n:{es:"Auriculares inalámbricos",en:"Wireless earbuds"},p:18},{n:{es:"Cargador rápido",en:"Fast charger"},p:9},{n:{es:"Parlante portátil",en:"Portable speaker"},p:32},{n:{es:"Funda de silicona",en:"Silicone case"},p:4}];
+const cart=[1,2,0,0];
+function drawDemo(bump){
+  $("#shop").innerHTML=PROD.map((p,k)=>`<div class="item"><div><b>${t(p.n)}</b><small>USD ${p.p}</small></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="${lang==="es"?"Quitar":"Remove"}">−</button><b>${cart[k]}</b><button data-k="${k}" data-d="1" aria-label="${lang==="es"?"Agregar":"Add"}">+</button></div></div>`).join("");
+  const lines=PROD.map((p,k)=>cart[k]?`${cart[k]} x ${t(p.n)} (USD ${p.p*cart[k]})`:"").filter(Boolean),tot=PROD.reduce((a,p,k)=>a+p.p*cart[k],0);
+  const wa=$("#wa");
+  wa.textContent=lines.length?(lang==="es"?"¡Hola! Quiero hacer este pedido:\n\n":"Hi! I'd like to place this order:\n\n")+lines.join("\n")+`\n\nTotal: USD ${tot}`:(lang==="es"?"Sumá algún producto y mirá cómo se arma el pedido.":"Add a product and watch the order build itself.");
+  if(bump){wa.classList.add("pop");setTimeout(()=>wa.classList.remove("pop"),180)}
+}
+$("#shop").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k;cart[k]=Math.max(0,Math.min(99,cart[k]+ +b.dataset.d));drawDemo(true)});
+
+// ---- Diccionario ----
+const WORDS=[
+ ["Landing",{es:"Una página de una sola pantalla larga, pensada para una cosa: que te escriban o te compren.",en:"A single long page built for one goal: getting people to contact you or buy."}],
+ [{es:"Dominio",en:"Domain"},{es:"La dirección de tu sitio, como tunegocio.com. Se paga por año y es tuya.",en:"Your site's address, like yourbusiness.com. You pay yearly and it's yours."}],
+ ["Hosting",{es:"El lugar donde vive tu sitio para estar prendido las 24 horas.",en:"Where your site lives so it's online 24/7."}],
+ [{es:"Responsive",en:"Responsive"},{es:"Que se ve bien tanto en el celu como en la compu, sin hacer zoom.",en:"It looks right on a phone and on a computer, no zooming."}],
+ [{es:"A medida",en:"Custom-built"},{es:"Hecho para tu forma de trabajar, en vez de adaptarte vos a un programa genérico.",en:"Built around how you work, instead of you adapting to a generic program."}],
+ [{es:"Automatizar",en:"Automate"},{es:"Que una tarea repetida la haga la computadora sola, sin que alguien copie y pegue.",en:"Having the computer do a repeated task on its own, with nobody copying and pasting."}],
+ ["SEO",{es:"Lo que se hace para que tu sitio aparezca cuando alguien te busca en Google.",en:"What's done so your site shows up when someone searches on Google."}],
+ [{es:"Prototipo",en:"Prototype"},{es:"Una primera versión simple para probar la idea antes de construir todo.",en:"A simple first version to test the idea before building everything."}]];
+const open=new Set();
+function drawWords(){
+  $("#flips").innerHTML=WORDS.map(([w,d],k)=>`<button class="fl" data-k="${k}" aria-pressed="${open.has(k)}"><span><i>${typeof w==="string"?w:t(w)}<small>${lang==="es"?"tocá para traducir":"tap to translate"}</small></i><em>${t(d)}</em></span></button>`).join("");
+}
+$("#flips").addEventListener("click",e=>{const b=e.target.closest(".fl");if(!b)return;const k=+b.dataset.k;open.has(k)?open.delete(k):open.add(k);b.setAttribute("aria-pressed",open.has(k))});
+
+// ---- Laboratorio ----
+const LABS=PF_LABS;
+function drawFac(){
+  $("#facs").innerHTML=PF_FAC.map(c=>`<a><span class="ph">${c.poster[0]}</span><div><b>${t(c.h)}</b><small><span class="easy">${t(c.e)}</span><span class="tech">${t(c.x)}</span></small></div></a>`).join("");
+}
+function drawLabs(){
+  $("#labs").innerHTML=LABS.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${l.img?`<img src="${l.img}" alt="" loading="lazy">`:`<span class="ph">${l.ph}</span>`}<div><b>${typeof l.n==="string"?l.n:t(l.n)}</b><small>${t(l.d)}</small></div></a>`).join("");
+}
+
+// ---- Idioma y modo ----
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  $$("[data-en]").forEach(e=>{if(!e.dataset.es)e.dataset.es=e.innerHTML;e.innerHTML=l==="en"?e.dataset.en:e.dataset.es});
+  $("#l-es").setAttribute("aria-pressed",l==="es");$("#l-en").setAttribute("aria-pressed",l==="en");
+  document.title=l==="es"?"Ramiro Mantero · Páginas web y herramientas a medida":"Ramiro Mantero · Websites and custom tools";
+  drawGame();drawCases();drawDemo();drawWords();drawLabs();drawFac();
+  try{localStorage.setItem("lang",l)}catch{}
+}
+function setMode(m){document.body.dataset.mode=m;$("#m-easy").setAttribute("aria-pressed",m==="easy");$("#m-tech").setAttribute("aria-pressed",m==="tech")}
+$("#l-es").onclick=()=>setLang("es");$("#l-en").onclick=()=>setLang("en");
+$("#m-easy").onclick=()=>setMode("easy");$("#m-tech").onclick=()=>setMode("tech");
+let saved=null;try{saved=localStorage.getItem("lang")}catch{}
+setLang(saved==="en"||(!saved&&!/^es/i.test(navigator.language||"es"))?"en":"es");
+}
+</script>
+</body>
+</html>

@@ -2,6 +2,8 @@
   "name": "portfolio",
   "main": "worker.js",
   "compatibility_date": "2026-07-21",
+  // No borrar en cada deploy las variables cargadas desde el panel de Cloudflare.
+  "keep_vars": true,
   "assets": {
     "directory": "./",
     "binding": "ASSETS"

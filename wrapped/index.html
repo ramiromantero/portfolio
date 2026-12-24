@@ -117,6 +117,8 @@ html{background:var(--k)}
 @media(max-width:900px){.aw6{grid-template-columns:minmax(0,1fr);font-size:.82em}.aw6 .flip>div{min-height:4.7em}.aw6 .flip .f{flex-direction:row;align-items:center;gap:.6em;justify-content:flex-start}.aw6 .flip small{font-size:.74em}}
 .card .u{overflow-wrap:anywhere}h1{overflow-wrap:anywhere;font-size:clamp(36px,8vw,130px)}
 [hidden]{display:none!important}
+.fin{display:flex;flex-wrap:wrap;gap:12px;margin:0}.fin .btn{font:inherit;font-weight:700;border:0;cursor:pointer;background:#fff;color:var(--k);border-radius:16px;padding:.7em 1.1em;box-shadow:0 5px 0 var(--k)}.fin.sm .btn{font-size:.82em;padding:.55em .9em}
+@media(max-width:600px){.fin .btn{font-size:.9em;padding:.6em .9em}}
 #home{position:fixed;inset:0;overflow:auto;background:var(--y);color:var(--k);cursor:default;user-select:text;padding:calc(28px + env(safe-area-inset-top)) clamp(18px,5vw,60px) calc(28px + env(safe-area-inset-bottom));font-size:clamp(16px,1.25vw,19px)}
 #home .in{max-width:38em;margin:0 auto;display:grid;gap:1.1em}
 #home h1{font-size:clamp(34px,6.5vw,68px);color:var(--k)}#home h1 span{color:var(--r)}
@@ -189,7 +191,7 @@ const fecha=d=>d.getDate()+" de "+MES[d.getMonth()];
 const RX=[/^\[(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4}),? (\d{1,2}):(\d{2})(?::(\d{2}))?\s?(?:([ap])\.?\s?m\.?)?\]\s([^:]{1,60}?): ([\s\S]*)$/i,
           /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4}),? (\d{1,2}):(\d{2})(?::(\d{2}))?\s?(?:([ap])\.?\s?m\.?)?\s-\s([^:]{1,60}?): ([\s\S]*)$/i];
 const HEAD=/^\[?\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4},? \d{1,2}:\d{2}/;
-const SYS=/cifrados de extremo a extremo|end-to-end encrypted|creó (este|el) grupo|created (this )?group|se te añadió|added you|te añadió|el creador del grupo|meta solo podrá|cambiaste el nombre|añadió a |salió del grupo|cambió (el nombre|la foto|el ícono|la descripción|el asunto|los ajustes)|changed (the|this) (group|subject)|fijó un mensaje|pinned a message|se unió usando|joined using|eliminó a |cambió su número|ahora es admin|código de seguridad|security code|mensajes temporales|disappearing messages/i;
+const SYS=/cifrados de extremo a extremo|end-to-end encrypted|creó (este|el) grupo|created (this )?group|se te añadió|added you|te añadió|el creador del grupo|meta solo podrá|^(fijaste un mensaje|cambiaste (el|la|los) |creaste (el|este) grupo|añadiste a |eliminaste a |saliste del grupo|te uniste (usando|con)|you (pinned a message|changed (the|this) |created (this )?group|added |removed |left$|joined using))|añadió a |salió del grupo|cambió (el nombre|la foto|el ícono|la descripción|el asunto|los ajustes)|changed (the|this) (group|subject)|fijó un mensaje|pinned a message|se unió usando|joined using|eliminó a |cambió su número|ahora es admin|código de seguridad|security code|mensajes temporales|disappearing messages/i;
 function parse(raw){
   const L=raw.replace(/[\u200e\u200f\u202a-\u202e\ufeff]/g,"").replace(/[\u202f\u00a0]/g," ").split(/\r?\n/);
   const R=[];let rx=null;
@@ -206,7 +208,9 @@ function parse(raw){
   const tot={},sys={};M.forEach(m=>{tot[m.w]=(tot[m.w]||0)+1;if(SYS.test(m.x)&&m.x.length<200)sys[m.w]=(sys[m.w]||0)+1});
   const drop=new Set(Object.keys(tot).filter(w=>(sys[w]||0)/tot[w]>=.6));
   const group=M.length&&SYS.test(M[0].x)?M[0].w:"";
-  if(group)drop.add(group);drop.add("Meta AI");
+  if(group)drop.add(group);
+  // "Tú", "You", "Meta AI" y similares no son integrantes: son avisos del propio WhatsApp.
+  Object.keys(tot).forEach(w=>{if(/^(t[uú]|you|vos|usted|voc[eê]|meta ai|whatsapp|sistema|system)$/i.test(w.trim()))drop.add(w)});
   const secs=R.some(r=>r.s>0);
   M=M.filter(m=>!drop.has(m.w)&&!(SYS.test(m.x)&&m.x.length<200));
   M.forEach(m=>{const x=m.x.toLowerCase();
@@ -263,7 +267,7 @@ function stats(M,secs){
 
 // ---------- Pantallas ----------
 function slides(S,name,year,N,AI){
-  const n=w=>esc(N[w]||w),names=new Set(Object.values(N).map(x=>x.toLowerCase().split(" ")[0]));
+  const n=w=>esc(N[w]||w),names=new Set(S.who.map(x=>(N[x[0]]||x[0]).toLowerCase().split(" ")[0]));
   const out=[];const add=(cls,html,attr="")=>out.push(`<section class="${cls}" ${attr}>${html}</section>`);
   const chip=(b,t)=>`<span class="chip"><b>${b}</b>${t}</span>`;
   const kt=S.kt,media=(kt.audio||0)+(kt.img||0)+(kt.stk||0)+(kt.vid||0)+(kt.gif||0)+(kt.media||0);
@@ -285,8 +289,8 @@ function slides(S,name,year,N,AI){
   const cards=[];const card=(u,p)=>cards.push(`<div class="card" data-s="${cards.length+1}"><div class="u">${u}</div><p>${p}</p></div>`);
   const kk=(key,label)=>{const t=S.K[key];if(t&&t.length&&t[0][1]>=3)card(`${fmt(kt[key])} ${label}`,`Quien más manda: ${n(t[0][0])} (${fmt(t[0][1])}).`)};
   kk("audio","audios");kk("stk","stickers");kk("img","fotos");kk("media","archivos");
-  if(S.ask.length)card(`${fmt(S.ask.reduce((a,b)=>a+b[1],0))} preguntas`,`Quien más pregunta: ${n(S.ask[0][0])} (${fmt(S.ask[0][1])}).`);
-  if(S.caps.length&&S.caps[0][1]>=3)card(`${fmt(S.caps.reduce((a,b)=>a+b[1],0))} GRITOS`,`Mensajes enteros en mayúsculas. Lidera ${n(S.caps[0][0])} (${fmt(S.caps[0][1])}).`);
+  if(S.ask.length)card(`${fmt(S.askN)} preguntas`,`Quien más pregunta: ${n(S.ask[0][0])} (${fmt(S.ask[0][1])}).`);
+  if(S.caps.length&&S.caps[0][1]>=3)card(`${fmt(S.capsN)} GRITOS`,`Mensajes enteros en mayúsculas. Lidera ${n(S.caps[0][0])} (${fmt(S.caps[0][1])}).`);
   if(S.K.del.length&&S.K.del[0][1]>=3)card(`${fmt(kt.del)} borrados`,`Quien más se arrepiente: ${n(S.K.del[0][0])} (${fmt(S.K.del[0][1])}).`);
   if(cards.length>=2)add("P",`<p class="lbl">Cómo habla el grupo</p><h2>No todo es texto</h2><div class="grid">${cards.slice(0,6).join("")}</div>`);
   // palabras
@@ -329,9 +333,86 @@ function slides(S,name,year,N,AI){
   awr("Todo es una duda","🤔",pct(S.ask).filter(x=>x[1]>=15),v=>`El ${v}% de sus mensajes son preguntas.`);
   if(A.length<6&&S.who.length>2){const l=S.who[S.who.length-1];if(!used.has(l[0]))A.push(["Pocas pero precisas","🎯",n(l[0]),`${fmt(l[1])} mensajes en todo el año. Calidad antes que cantidad.`])}
   if(A.length>=3)add("P",`<p class="lbl">Tocá para ir revelando</p><h2>Premios ${year} <span class="wig">🏆</span></h2><div class="aw6">${A.map(([c,e,nn,t],i)=>`<div class="flip" data-s="${i+1}"><div><div class="f"><span style="font-size:1.6em">${e}</span><span class="u">${c}</span></div><div class="bk"><small style="font-weight:700;opacity:.7;margin:0 0 .2em">${e} ${c}</small><span class="u">${nn}</span><small>${t}</small></div></div></div>`).join("")}</div>`,"data-drum");
-  add("R",`<p class="lbl">Dato final: mensajes con “jajaja”</p><div class="big" data-n="${S.laughN}">0</div><h2 data-s="1" style="color:var(--p)">${AI&&AI.cierre?esc(AI.cierre):"Por un "+(year+1)+" con más mensajes"}</h2><p data-s="2" class="u" style="font-size:1.1em">${esc(name)}, ${year}.</p><p data-s="3" style="display:flex;flex-wrap:wrap;gap:12px;margin:0"><a class="btn" href="https://cafecito.app/ramiromantero" target="_blank" rel="noopener" style="background:var(--p);color:var(--k)">☕ Invitame un cafecito</a><a class="btn" href="./" style="background:#fff;color:var(--k)">Hacer el de otro grupo</a></p><p data-s="3" style="font-size:.75em;opacity:.85">Hecho por <a href="https://ramiromantero.dev" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Ramiro Mantero</a>. ¿Querés una página o herramienta a medida? Escribime.</p>`,`data-fx="conf"`);
+  add("R",`<p class="lbl">Dato final: mensajes con “jajaja”</p><div class="big" data-n="${S.laughN}">0</div><h2 data-s="1" style="color:var(--p)">${AI&&AI.cierre?esc(AI.cierre):"Por un "+(year+1)+" con más mensajes"}</h2><p data-s="2" class="u" style="font-size:1.1em">${esc(name)}, ${year}.</p><p data-s="3" class="fin"><button class="btn" id="shImg" type="button">📤 Compartir resumen</button><button class="btn" id="shLnk" type="button">🔗 Compartir el Wrapped completo</button></p><p data-s="3" id="shMsg" role="status" aria-live="polite" style="margin:0;font-weight:700;min-height:1.3em"></p><p data-s="4" class="fin sm"><a class="btn" href="https://cafecito.app/ramiromantero" target="_blank" rel="noopener" style="background:var(--p);color:var(--k)">☕ Invitame un cafecito</a><a class="btn" href="./" style="background:#fff;color:var(--k)">Hacer el de otro grupo</a></p><p data-s="4" style="font-size:.75em;opacity:.85;margin:0">Hecho por <a href="https://ramiromantero.dev" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Ramiro Mantero</a>. ¿Querés una página o herramienta a medida? Escribime.</p>`,`data-fx="conf"`);
   return out.join("");
 }
+
+// ---------- Compartir ----------
+// El link lleva solo el resumen ya calculado (nombres de pila y números), nunca el chat.
+function pack(S,N){
+  const s=w=>N[w]||w,l=(a,k=12)=>(a||[]).slice(0,k).map(([w,c])=>[s(w),c]);
+  return {N:S.N,secs:S.secs?1:0,who:l(S.who,40),hours:S.hours,wd:S.wd,months:S.months,activeDays:S.activeDays,streak:S.streak,polls:S.polls,kt:S.kt,
+    topDays:S.topDays.map(d=>({d:+d.d,n:d.n,w:s(d.w),wn:d.wn,people:d.people})),K:Object.fromEntries(Object.entries(S.K).map(([k,v])=>[k,l(v)])),
+    laugh:l(S.laugh),laughN:S.laughN,ask:l(S.ask),askN:S.ask.reduce((a,b)=>a+b[1],0),caps:l(S.caps),capsN:S.caps.reduce((a,b)=>a+b[1],0),night:l(S.night),starts:l(S.starts),rs:S.rs.map(([w,v])=>[s(w),Math.round(v)]),
+    longest:S.longest?{len:S.longest.x.length,w:s(S.longest.w),t:+S.longest.t}:null,mono:S.mono.n?{n:S.mono.n,w:s(S.mono.w),t:+S.mono.t}:{n:0},gap:{g:S.gap.g,a:+S.gap.a,b:+S.gap.b},
+    words:S.words.slice(0,14).map(([w,c,t])=>[w,c,[s(t[0]),t[1]]]),emo:S.emo.map(([e,c,t])=>[e,c,[s(t[0]),t[1]]])};
+}
+function revive(P){
+  P.topDays.forEach(d=>d.d=new Date(d.d));P.gap.a=new Date(P.gap.a);P.gap.b=new Date(P.gap.b);
+  if(P.longest)P.longest={x:{length:P.longest.len},w:P.longest.w,t:new Date(P.longest.t)};if(P.mono.t)P.mono.t=new Date(P.mono.t);
+  return P;
+}
+const b64u=u8=>{let b="";for(let i=0;i<u8.length;i+=8192)b+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const unb64u=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+async function pipe(u8,T){const st=new Blob([u8]).stream().pipeThrough(T);return new Uint8Array(await new Response(st).arrayBuffer())}
+async function encodeLink(obj){
+  const raw=new TextEncoder().encode(JSON.stringify(obj));let tag="j",data=raw;
+  try{if(window.CompressionStream){data=await pipe(raw,new CompressionStream("deflate-raw"));tag="z"}}catch{data=raw;tag="j"}
+  return location.origin+location.pathname+"#w="+tag+b64u(data);
+}
+async function decodeLink(h){
+  const tag=h[0];let u8=unb64u(h.slice(1));if(tag==="z")u8=await pipe(u8,new DecompressionStream("deflate-raw"));
+  return JSON.parse(new TextDecoder().decode(u8));
+}
+function poster(D){
+  // Imagen 4:5 con lo más importante, para mandar al grupo.
+  const P=D.S,c=document.createElement("canvas"),W=1080,H=1440;c.width=W;c.height=H;const x=c.getContext("2d"),pal=D.pal;
+  const F=(w,px,fam="Inter")=>x.font=`${w} ${px}px ${fam},system-ui,sans-serif`;
+  const fit=(t,max,w,px,fam)=>{F(w,px,fam);while(x.measureText(t).width>max&&px>24){px-=4;F(w,px,fam)}return px};
+  x.fillStyle=pal.r;x.fillRect(0,0,W,H);x.textBaseline="alphabetic";
+  x.fillStyle="#fff";F(700,34);x.globalAlpha=.8;x.fillText("El año del grupo en números",70,110);x.globalAlpha=1;
+  fit(D.name,W-140,900,92,"Unbounded");x.fillText(D.name,70,215);
+  x.fillStyle=pal.p;F(900,58,"Unbounded");x.fillText("Wrapped "+D.year,70,295);
+  x.fillStyle="#fff";F(900,190,"Unbounded");x.fillText(fmt(P.N),64,500);F(700,44);x.fillText("mensajes en "+fmt(P.activeDays)+" días",70,560);
+  // ranking
+  const R=P.who.slice(0,4),mx=R[0][1];let y=650;
+  R.forEach(([w,n],i)=>{x.fillStyle="rgba(0,0,0,.22)";x.beginPath();x.roundRect(300,y-34,560,44,12);x.fill();x.fillStyle=i?"#fff":pal.p;x.beginPath();x.roundRect(300,y-34,Math.max(24,560*n/mx),44,12);x.fill();
+    fit(w,215,700,36);x.fillText(w,70,y);F(700,36);x.fillText(fmt(n),880,y);y+=66});
+  // datos
+  const hm=Math.max(...P.hours),ph=P.hours.indexOf(hm),td=P.topDays[0];
+  const box=(bx,by,t,v)=>{x.fillStyle="#fff";x.beginPath();x.roundRect(bx,by,455,150,26);x.fill();x.fillStyle=pal.k;F(700,28);x.fillText(t,bx+28,by+50);fit(v,400,900,46,"Unbounded");x.fillText(v,bx+28,by+112)};
+  y+=10;box(70,y,"Hora pico",ph+" hs");box(555,y,"Día récord",td.d.getDate()+"/"+(td.d.getMonth()+1)+" · "+fmt(td.n));
+  box(70,y+175,"Racha",P.streak+" días seguidos");box(555,y+175,P.emo.length?"Emoji del año":"Risas",P.emo.length?P.emo[0][0]+" × "+fmt(P.emo[0][1]):fmt(P.laughN)+" jajaja");
+  x.fillStyle="#fff";F(700,34);x.fillText("Hacé el de tu grupo:",70,H-110);x.fillStyle=pal.p;F(900,40,"Unbounded");x.fillText(location.host+location.pathname.replace(/\/$/,""),70,H-55);
+  return new Promise(r=>c.toBlob(r,"image/png"));
+}
+async function setupShare(D){
+  const msg=t=>{const e=$("#shMsg");if(e)e.textContent=t};
+  let blob=null,link="";
+  try{await (document.fonts&&document.fonts.ready)}catch{}
+  try{blob=await poster(D)}catch(e){window.__shErr=String(e)}
+  try{link=await encodeLink({v:1,name:D.name,year:D.year,S:D.packed,AI:D.AI})}catch(e){window.__shErr=String(e)}
+  window.__share={blob,link};
+  const title=D.name+" · Wrapped "+D.year;
+  $("#shImg")&&$("#shImg").addEventListener("click",async()=>{
+    if(!blob){msg("No pude armar la imagen en este navegador.");return}
+    const file=new File([blob],"wrapped-"+D.year+".png",{type:"image/png"});
+    try{ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title});return} }catch(e){if(e&&e.name==="AbortError")return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();msg("Imagen descargada: mandala desde tu galería.");
+  });
+  $("#shLnk")&&$("#shLnk").addEventListener("click",async()=>{
+    if(!link){msg("No pude armar el link en este navegador.");return}
+    try{ if(navigator.share){await navigator.share({title,text:"Mirá el Wrapped de "+D.name,url:link});return} }catch(e){if(e&&e.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(link);msg("Link copiado. Pegalo en el grupo.")}catch{prompt("Copiá este link:",link)}
+  });
+}
+function show(D){
+  for(const k in D.pal)document.documentElement.style.setProperty("--"+k,D.pal[k]);CONF=[D.pal.r,D.pal.b,D.pal.y,"#fff",D.pal.p,D.pal.g];
+  const h=$("#home");if(h)h.remove();D.S=revive(JSON.parse(JSON.stringify(D.packed)));
+  $("#deck").innerHTML=slides(D.S,D.name,D.year,{},D.AI);document.title=D.name+" · Wrapped "+D.year;
+  $("#hint").hidden=$("#nav").hidden=$("#fs").hidden=false;window.__S=D.S;start();setupShare(D);
+}
+const palFor=name=>{let h=0;for(const c of name)h=(h*31+c.codePointAt(0))>>>0;return PAL[h%PAL.length]};
 
 // ---------- Efectos y navegación ----------
 function rain(list,n=18){ if(calm)return; for(let i=0;i<n;i++){const e=document.createElement("span");e.className="float";e.textContent=list[i%list.length];e.style.cssText=`left:${Math.random()*96}vw;--x:${(Math.random()-.5)*20}vw;--r:${Math.random()*360-180}deg;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*2.5}s`;e.onanimationend=()=>e.remove();document.body.appendChild(e)} }
@@ -394,6 +475,12 @@ async function askAI(M,N,name,year){
 
 // ---------- Inicio ----------
 let DATA=null;
+if(location.hash.startsWith("#w=")){
+  decodeLink(location.hash.slice(3)).then(d=>{
+    const str=(x,n)=>typeof x==="string"?x.slice(0,n):"",name=str(d.name,40)||"Nuestro grupo";
+    show({name,year:+d.year||new Date().getFullYear(),packed:d.S,AI:d.AI||null,pal:palFor(name)});
+  }).catch(()=>{history.replaceState(null,"",location.pathname)});
+}
 const say=(t,bad)=>{const e=$("#msg");e.textContent=t;e.classList.toggle("bad",!!bad)};
 async function readFile(f){
   if(/\.zip$/i.test(f.name)||f.type.includes("zip")){
@@ -420,14 +507,11 @@ $("#go").addEventListener("click",async()=>{
   const y=+$("#year").value,M=DATA.M.filter(m=>m.t.getFullYear()===y);
   if(M.length<30){say("Ese año tiene muy pocos mensajes. Probá con otro.",true);return}
   const name=($("#name").value||"Nuestro grupo").trim().slice(0,40),N=shortNames([...new Set(M.map(m=>m.w))]),S=stats(M,DATA.secs);
-  let h=0;for(const c of name)h=(h*31+c.codePointAt(0))>>>0;const p=PAL[h%PAL.length];
-  for(const k in p)document.documentElement.style.setProperty("--"+k,p[k]);CONF=[p.r,p.b,p.y,"#fff",p.p,p.g];
   let AI=null;
   if($("#ai").checked){ $("#go").disabled=true;say("Escribiendo los textos con IA… puede tardar hasta un minuto.");
     try{AI=await askAI(M,N,name,y)}catch(e){AI=null;window.__aiErr=String(e)} }
   window.__AI=AI;
-  $("#home").remove();$("#deck").innerHTML=slides(S,name,y,N,AI);document.title=name+" · Wrapped "+y;
-  $("#hint").hidden=$("#nav").hidden=$("#fs").hidden=false;window.__S=S;start();
+  show({name,year:y,packed:pack(S,N),AI,pal:palFor(name)});
 });
 }
 

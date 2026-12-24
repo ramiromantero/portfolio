@@ -472,7 +472,7 @@ async function askAI(M,N,name,year){
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),90000);
   try{
     const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},signal:ctl.signal,body:JSON.stringify({name,year,people:[...new Set(M.map(m=>N[m.w]||m.w))],chat:condense(M,N)})});
-    if(!r.ok)throw new Error("status "+r.status);
+    if(!r.ok){let j={};try{j=await r.json()}catch{} throw new Error((j.error||"Error "+r.status)+(j.status?" ("+j.status+")":"")+(j.detalle?": "+j.detalle:""))}
     const d=await r.json(),arr=x=>Array.isArray(x)?x:[],str=(x,n)=>typeof x==="string"?x.trim().slice(0,n):"";
     // Las frases solo se muestran si aparecen de verdad en el chat, dichas por esa persona.
     const by={};M.forEach(m=>{if(!m.k)(by[N[m.w]||m.w]=by[N[m.w]||m.w]||[]).push(norm(m.x))});
@@ -527,9 +527,11 @@ $("#go").addEventListener("click",async()=>{
   const name=($("#name").value||"Nuestro grupo").trim().slice(0,40),N=shortNames([...new Set(M.map(m=>m.w))]),S=stats(M,DATA.secs);
   let AI=null;
   if($("#ai").checked){ $("#go").disabled=true;say("Escribiendo los textos con IA… puede tardar hasta un minuto.");
-    try{AI=await askAI(M,N,name,y)}catch(e){AI=null;window.__aiErr=String(e)} }
+    try{AI=await askAI(M,N,name,y)}catch(e){AI=null;window.__aiErr=e&&e.name==="AbortError"?"tardó demasiado":String(e.message||e)} }
   window.__AI=AI;
   show({name,year:y,packed:pack(S,N),AI,pal:palFor(name)});
+  // Si se pidió IA y falló, se avisa en la portada en vez de fallar en silencio.
+  if(window.__aiErr){const p=document.createElement("p");p.className="lbl";p.style.cssText="font-size:.7em;background:#0003;border-radius:10px;padding:.5em .8em;width:fit-content;max-width:100%";p.textContent="No se pudieron sumar los textos con IA: "+window.__aiErr;const c=$("section");c&&c.appendChild(p)}
 });
 }
 

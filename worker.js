@@ -59,6 +59,8 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/api/wrapped/link") return shortLink(req, env, url);
     if (url.pathname !== "/api/wrapped") return env.ASSETS ? env.ASSETS.fetch(req) : new Response("No encontrado", { status: 404 });
+    // Estado, para diagnosticar: dice si la clave y los links están configurados, sin mostrar nada secreto.
+    if (req.method === "GET") return json({ ok: true, ia: !!env.ANTHROPIC_API_KEY, links: !!env.LINKS, modelo: env.MODEL || "claude-haiku-5-5" });
     if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
     // Solo acepta pedidos hechos desde la propia página.
     const origin = req.headers.get("origin");
@@ -85,7 +87,12 @@ export default {
         messages: [{ role: "user", content: `Grupo: ${name}\nAño: ${year}\nIntegrantes: ${people.join(", ")}\n\n<chat>\n${chat}\n</chat>` }],
       }),
     });
-    if (!r.ok) return json({ error: "La IA no respondió", status: r.status }, 502);
+    if (!r.ok) {
+      // Devuelve el motivo que da la API (clave inválida, sin crédito, modelo inexistente...) para poder diagnosticar.
+      let why = "";
+      try { const e = await r.json(); why = String((e.error && (e.error.type + ": " + e.error.message)) || "").slice(0, 200); } catch {}
+      return json({ error: "La IA no respondió", status: r.status, detalle: why }, 502);
+    }
     const data = await r.json();
     const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("");
     const a = text.indexOf("{"), b = text.lastIndexOf("}");

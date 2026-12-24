@@ -5,5 +5,9 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS"
-  }
+  },
+  // Links cortos del Wrapped. Sin id: Cloudflare crea el espacio solo en el primer deploy.
+  "kv_namespaces": [
+    { "binding": "LINKS" }
+  ]
 }

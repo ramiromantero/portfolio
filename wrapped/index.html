@@ -401,10 +401,20 @@ async function setupShare(D){
     try{ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title});return} }catch(e){if(e&&e.name==="AbortError")return}
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();msg("Imagen descargada: mandala desde tu galería.");
   });
+  // Link corto: el resumen se guarda en el servidor recién cuando alguien toca "compartir". Si falla, se usa el largo.
+  let short="";
+  const shorten=async()=>{
+    if(short||!link)return short||link;
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),6000);
+    try{const r=await fetch(API+"/link",{method:"POST",headers:{"content-type":"application/json"},signal:ctl.signal,body:JSON.stringify({d:link.split("#w=")[1]})});
+      if(r.ok){const j=await r.json();if(j.id)short=location.origin+location.pathname+"#s="+j.id}}catch{}finally{clearTimeout(to)}
+    window.__share.short=short;return short||link;
+  };
   $("#shLnk")&&$("#shLnk").addEventListener("click",async()=>{
     if(!link){msg("No pude armar el link en este navegador.");return}
-    try{ if(navigator.share){await navigator.share({title,text:"Mirá el Wrapped de "+D.name,url:link});return} }catch(e){if(e&&e.name==="AbortError")return}
-    try{await navigator.clipboard.writeText(link);msg("Link copiado. Pegalo en el grupo.")}catch{prompt("Copiá este link:",link)}
+    msg("Armando el link…");const url=await shorten();msg("");
+    try{ if(navigator.share){await navigator.share({title,text:"Mirá el Wrapped de "+D.name,url});return} }catch(e){if(e&&e.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(url);msg("Link copiado. Pegalo en el grupo.")}catch{prompt("Copiá este link:",url)}
   });
 }
 function show(D){
@@ -476,11 +486,18 @@ async function askAI(M,N,name,year){
 
 // ---------- Inicio ----------
 let DATA=null;
-if(location.hash.startsWith("#w=")){
-  decodeLink(location.hash.slice(3)).then(d=>{
+const fromHash=()=>{
+  const h=location.hash;
+  if(h.startsWith("#w="))return Promise.resolve(h.slice(3));
+  if(h.startsWith("#s="))return fetch(API+"/link?id="+encodeURIComponent(h.slice(3))).then(r=>{if(!r.ok)throw new Error("link");return r.json()}).then(j=>j.d);
+  return null;
+};
+const pending=fromHash();
+if(pending){
+  pending.then(decodeLink).then(d=>{
     const str=(x,n)=>typeof x==="string"?x.slice(0,n):"",name=str(d.name,40)||"Nuestro grupo";
     show({name,year:+d.year||new Date().getFullYear(),packed:d.S,AI:d.AI||null,pal:palFor(name)});
-  }).catch(()=>{history.replaceState(null,"",location.pathname)});
+  }).catch(()=>{history.replaceState(null,"",location.pathname);say("Ese link venció o no existe. Podés armar el Wrapped de tu grupo acá.",true)});
 }
 const say=(t,bad)=>{const e=$("#msg");e.textContent=t;e.classList.toggle("bad",!!bad)};
 async function readFile(f){

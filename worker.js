@@ -30,9 +30,34 @@ Reglas:
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
+// Links cortos: guarda el resumen ya calculado (nombres de pila y números, nunca el chat) por 180 días.
+const LINK_TTL = 60 * 60 * 24 * 180, LINK_MAX = 24000;
+async function shortLink(req, env, url) {
+  if (!env.LINKS) return json({ error: "Links cortos no disponibles" }, 503);
+  if (req.method === "GET") {
+    const id = url.searchParams.get("id") || "";
+    if (!/^[A-Za-z0-9]{6,12}$/.test(id)) return json({ error: "Link inválido" }, 400);
+    const d = await env.LINKS.get(id);
+    return d ? json({ d }) : json({ error: "Ese link venció o no existe" }, 404);
+  }
+  if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
+  const origin = req.headers.get("origin");
+  if (!origin || new URL(origin).host !== url.host) return json({ error: "Origen no permitido" }, 403);
+  const raw = await req.text();
+  if (raw.length > LINK_MAX + 100) return json({ error: "Demasiado largo" }, 413);
+  let d;
+  try { d = JSON.parse(raw).d; } catch { return json({ error: "Pedido inválido" }, 400); }
+  if (typeof d !== "string" || d.length > LINK_MAX || !/^[zj][A-Za-z0-9_-]{20,}$/.test(d)) return json({ error: "Pedido inválido" }, 400);
+  const abc = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (n) => abc[n % abc.length]).join("");
+  await env.LINKS.put(id, d, { expirationTtl: LINK_TTL });
+  return json({ id });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === "/api/wrapped/link") return shortLink(req, env, url);
     if (url.pathname !== "/api/wrapped") return env.ASSETS ? env.ASSETS.fetch(req) : new Response("No encontrado", { status: 404 });
     if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
     // Solo acepta pedidos hechos desde la propia página.
